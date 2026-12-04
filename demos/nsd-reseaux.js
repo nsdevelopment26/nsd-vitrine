@@ -3,7 +3,7 @@
    ------------------------------------------------------------
    Une carte qui monte en bas à gauche (le chat est à droite)
    après 9 secondes ou la moitié de la page, et renvoie vers
-   les comptes Instagram et TikTok de NSD et de Sam.
+   les comptes Instagram et TikTok de NSD.
    Une fois par visite de page. Rien n'est écrit sur l'appareil
    du visiteur (même promesse que suivi.js et confidentialite.html).
 
@@ -26,11 +26,8 @@
   var COMPTES = [
     { nom: "NS Development", handle: "nsdevelopment.lu", photo: base + "assets/reseaux/av-nsd.png",
       sous: "Nos sites, en vidéo",
-      insta: "https://www.instagram.com/nsdevelopment.lu/", tiktok: "https://www.tiktok.com/@nsdevelopment.lu" },
-    { nom: "Sam", handle: "samnsdevelopment", photo: base + "assets/reseaux/av-sam.jpg",
-      sous: "La vie de l'agence",
-      insta: "https://www.instagram.com/samnsdevelopment/", tiktok: "https://www.tiktok.com/@samnsdevelopment" }
-  ];
+      insta: "https://www.instagram.com/nsdevelopment.lu/", tiktok: "https://www.tiktok.com/@nsdevelopment.lu" }
+  ];   // compte de Sam retiré le 04/12/2026 (départ de Sam)
 
   var IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1.1" class="pl"/></svg>';
   var TT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M16.6 2h-3.4v13.3a2.9 2.9 0 1 1-2.1-2.8V9a6.4 6.4 0 1 0 5.5 6.3V8.6a7.9 7.9 0 0 0 4.6 1.5V6.7a4.6 4.6 0 0 1-4.6-4.7z"/></svg>';

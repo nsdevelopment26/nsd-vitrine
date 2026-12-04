@@ -1,6 +1,6 @@
 /* =============================================================
    NS Development — section « Nos réseaux » (#reseaux)
-   Carrousel des derniers reels Instagram, compte NSD et compte de Sam.
+   Carrousel des derniers reels Instagram, compte NSD.
 
    Mettre à jour les reels : ajouter le code du reel en tête de liste
    (le bout d'URL après /reel/), puis récupérer sa couverture :
@@ -13,21 +13,13 @@
   const COMPTES = {
     nsd: {
       nom: 'NS Development', handle: 'nsdevelopment.lu',
-      photo: 'assets/reseaux/av-nsd.png',
+      photo: (window.NS_RACINE || '') + 'assets/reseaux/av-nsd.png',
       insta: 'https://www.instagram.com/nsdevelopment.lu/',
       tiktok: 'https://www.tiktok.com/@nsdevelopment.lu',
       phrase: 'Nos réalisations, nos méthodes, et les coulisses de l\'agence.',
       reels: ['DfxUk5dDiEu','DfuvvwNCcC1','DfsK8_titkx','DfpnDILtrtD','DfnNwStt2NN','DfkdZodNTjr','Dfh3OtNNVrN','De6lxStN7tn','De392F_tiqI','De1cgHdNnPH','Dey4GW2N6vc']
-    },
-    sam: {
-      nom: 'Sam', handle: 'samnsdevelopment',
-      photo: 'assets/reseaux/av-sam.jpg',
-      insta: 'https://www.instagram.com/samnsdevelopment/',
-      tiktok: 'https://www.tiktok.com/@samnsdevelopment',
-      phrase: 'Les appels du jour, les refus, les oui. La vie d\'une agence qui démarre.',
-      reels: ['DfxDaHVMV2x','Dful5q5R-Io','Dfr7inVRNI1','DfpVBrOMzCH','Dfm-cKzx7Df','DfkPnxxMO7k','DfhmmGwI2GS','DfCt8x0o4AX','DfAIWvgMdx6','De6-vSOs1zj','De4UX1vIGJA']
     }
-  };
+  };   // compte de Sam retiré le 04/12/2026 (départ de Sam)
 
   const sec = document.getElementById('reseaux');
   if(!sec) return;
@@ -49,7 +41,7 @@
     sec.dataset.compte = cle;
     piste.innerHTML = c.reels.map((code, i) =>
       '<a class="rl-carte" style="--i:'+i+'" href="https://www.instagram.com/reel/'+code+'/" target="_blank" rel="noopener" aria-label="Voir le reel '+(i+1)+' de @'+c.handle+' sur Instagram">'
-      + '<img src="'+(IMAGES[code] || 'assets/reels/'+code+'.jpg')+'" width="540" height="960" alt="" loading="lazy" decoding="async">'
+      + '<img src="'+(IMAGES[code] || (window.NS_RACINE || '')+'assets/reels/'+code+'.jpg')+'" width="540" height="960" alt="" loading="lazy" decoding="async">'
       + '<span class="rl-voile"></span>'
       + '<span class="rl-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>'
       + '<span class="rl-pied">'+IG+'<span>Voir le reel</span></span>'
@@ -132,8 +124,7 @@
   /* Mise à jour automatique (17/11/2026, demande de Nelson) : tous les 3 jours, la fonction
      Pilotage `reels-site` recopie les derniers Reels des comptes reliés à Meta dans un stockage
      public (couvertures servies par nous, jamais par Instagram) et écrit reels.json. Le site le lit
-     à chaque visite ; si le fichier ne répond pas, ou qu'un compte n'y figure pas (Sam tant que son
-     Instagram n'est pas relié à Meta Business), la liste ci-dessus reste affichée. */
+     à chaque visite ; si le fichier ne répond pas, ou qu'un compte n'y figure pas, la liste ci-dessus reste affichée. */
   const SOURCE = 'https://atgykykesntvporvbvuf.supabase.co/storage/v1/object/public/site-reels/reels.json';
   const delai = new AbortController(); setTimeout(() => delai.abort(), 5000);
   fetch(SOURCE, { cache: 'no-cache', credentials: 'omit', signal: delai.signal })
