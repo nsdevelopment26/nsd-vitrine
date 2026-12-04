@@ -247,7 +247,8 @@
   })();
 
   /* ---------- 11. Fiches projet ---------- */
-  const P = 'assets/v3/p/';
+  const RACINE = (window.NS_RACINE || '');
+  const P = RACINE + 'assets/v3/p/';
   const PROJETS = {
     'mb-cars': {
       client: true, titre: 'MB Cars', secteur: "Voitures d'occasion, Pétange",
@@ -261,37 +262,37 @@
     },
     'vaurenne': {
       titre: 'Maison Vaurenne', secteur: 'Restaurant gastronomique', type: 'Site vitrine avec réservation', img: 'vaurenne',
-      lien: 'demos/maison-vaurenne/index.html',
+      lien: RACINE + 'demos/maison-vaurenne/index.html',
       da: "Noir profond et grandes photographies de plats : l'ambiance d'une salle le soir, avant même d'avoir réservé.",
       fonctions: ['Menus et carte photographiée', 'Cave', 'Réservation en ligne qui bloque vraiment un service complet']
     },
     'volte': {
       titre: 'Maison Volte', secteur: 'École de danse', type: 'Site vitrine avec planning', img: 'volte',
-      lien: 'demos/ecole-danse/index.html',
+      lien: RACINE + 'demos/ecole-danse/index.html',
       da: 'Clair et éditorial : photographies monochromes, typographie de magazine, beaucoup de blanc.',
       fonctions: ['Planning des cours de la semaine', 'Réservation en un clic', 'Fiches professeurs', 'Galerie plein écran']
     },
     'korvel': {
       titre: 'KORVEL', secteur: 'Imprimerie et textile', type: 'Boutique en ligne', img: 'korvel',
-      lien: 'demos/korvel/index.html',
+      lien: RACINE + 'demos/korvel/index.html',
       da: "Couleurs franches d'atelier, typographie massive, un ton direct de fabricant.",
       fonctions: ['Boutique avec paiement Apple Pay (simulé dans le concept)', 'Configurateur : le client pose son logo sur un T-shirt', 'Catalogue print à feuilleter', 'Trois langues']
     },
     'ashcombe': {
       titre: 'Ashcombe Lorant', secteur: "Cabinet d'avocats", type: 'Site institutionnel', img: 'ashcombe',
-      lien: 'demos/ashcombe-lorant/index.html',
+      lien: RACINE + 'demos/ashcombe-lorant/index.html',
       da: "Le cabinet présenté comme la une d'un quotidien financier : colonnes, filets, papier saumon.",
       fonctions: ['Dossiers gagnés', 'Carte des affaires dans le monde', 'Fiches des associés', 'Coupon-réponse']
     },
     'valombre': {
       titre: 'Domaine de Valombre', secteur: 'Centre équestre', type: 'Site vitrine avec rendez-vous', img: 'valombre',
-      lien: 'demos/domaine-equestre/index.html',
+      lien: RACINE + 'demos/domaine-equestre/index.html',
       da: 'Sombre et cinématique : grandes photographies, défilement fluide, mise en page de magazine.',
       fonctions: ['Rendez-vous en ligne', 'Photographie plein cadre', 'Galerie des chevaux']
     },
     'orvane': {
       titre: 'Fiduciaire Orvane', secteur: 'Fiduciaire et comptabilité', type: 'Site vitrine multilingue', img: 'orvane',
-      lien: 'demos/fiduciaire-orvane/index.html',
+      lien: RACINE + 'demos/fiduciaire-orvane/index.html',
       da: "Sobre et rassurant : vert profond, papier clair, la rigueur d'un cabinet.",
       fonctions: ["La frise des échéances de l'année, avec le compte à rebours de la prochaine", 'Services', 'Rendez-vous', 'Quatre langues']
     }
@@ -372,7 +373,7 @@
     if (!els.length || reduit || innerWidth <= 980 || !ICI_JS) return;
     const essai = doc.createElement('canvas');
     if (!(essai.getContext('webgl2') || essai.getContext('webgl'))) return;
-    const lancer = () => import(new URL('objets3d.js?v=2', ICI_JS).href)
+    const lancer = () => import(new URL('objets3d.js?v=3', ICI_JS).href)
       .then(m => els.forEach(el => m.monter(el).then(ok => { if (ok) { el.classList.add('pret'); const h = el.closest('.hero'); if (h) h.classList.add('objet-actif'); } })))
       .catch(err => console.warn('Objets 3D indisponibles, images utilisées.', err));
     // au premier geste du visiteur (souris, défilement), sinon 2,5 s après le chargement
@@ -580,7 +581,7 @@
           clearTimeout(minuteur); fin();
           if (r.ok && j.ok) { f.reset(); regles.forEach(([id]) => $('#' + id).removeAttribute('aria-invalid')); dire('Merci ! Votre demande est bien arrivée, on vous répond sous 24 h ouvrées.'); ok.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" width="14" height="14"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'); return; }
           if (r.status === 422) { dire('Un champ ne semble pas valide. Vérifiez votre e-mail et votre message.', true); return; }
-          if (r.status === 429) { dire('Vous avez déjà envoyé plusieurs demandes. On vous répond très vite, ou appelez Sam au +352 621 757 113.', true); return; }
+          if (r.status === 429) { dire('Vous avez déjà envoyé plusieurs demandes. On vous répond très vite, ou appelez-nous au +352 691 144 753.', true); return; }
           parMessagerie();
         })
         .catch(() => { clearTimeout(minuteur); fin(); parMessagerie(); });

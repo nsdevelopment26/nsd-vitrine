@@ -11,7 +11,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from '../vendor/three/RoundedBoxGeometry.js';
 import { RoomEnvironment } from '../vendor/three/RoomEnvironment.js';
 
-const P = 'assets/v3/p/';
+const P = (window.NS_RACINE || '') + 'assets/v3/p/';
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = t => 1 - Math.pow(1 - clamp(t), 3);
 const ss = t => { t = clamp(t); return t * t * (3 - 2 * t); };

@@ -33,3 +33,6 @@ ErrorDocument 404 /404.html
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml application/xml
 </IfModule>
+
+# llms.txt et sitemap : déclarer l'UTF-8 pour que les accents passent (26/11/2026)
+AddCharset UTF-8 .txt .xml

@@ -250,7 +250,7 @@ export async function init(canvas, state, stage) {
 
   /* ---------- Écrans : chargement progressif ---------- */
   const names = [...new Set(state.beats.map(b => b.screen))];
-  const loadTex = n => new Promise(res => loader.load(`assets/nsd360/ecrans/${n}.webp`, t => {
+  const loadTex = n => new Promise(res => loader.load(`${window.NS_RACINE || ""}assets/nsd360/ecrans/${n}.webp`, t => {
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); tex[n] = t; res(t);
   }, undefined, () => res(null)));
   await loadTex(names[0]);

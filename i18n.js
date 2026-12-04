@@ -16,9 +16,9 @@
 
 const NS_LANGS = [
   { code:'fr', label:'FR', nom:'Français' },
-  // LX (code ISO 'lb') masqué le 19/11/2026 à la mise en ligne de la refonte : traductions
-  // pas encore relues par un locuteur natif. Pour le remettre, décommenter la ligne :
-  // { code:'lb', label:'LX', nom:'Lëtzebuergesch' },
+  // LX (code ISO 'lb') masqué le 19/11/2026, remis le 26/11/2026 sur décision de Nelson
+  // (pages /lb/ publiées avec les autres langues, sans relecture native).
+  { code:'lb', label:'LX', nom:'Lëtzebuergesch' },
   { code:'de', label:'DE', nom:'Deutsch' },
   { code:'en', label:'EN', nom:'English' },
   { code:'pt', label:'PT', nom:'Português' }
@@ -518,8 +518,29 @@ const NS_I18N = {
 /* ---------- Moteur ---------- */
 (function(){
   const SKIP = new Set(['SCRIPT','STYLE','NOSCRIPT']);
-  let langue = localStorage.getItem('ns-lang') || 'fr';
-  if (!NS_LANGS.some(l => l.code === langue)) langue = 'fr';   // langue masquée (LX) : retour au français
+  let langue = 'fr';
+  try { langue = localStorage.getItem('ns-lang') || 'fr'; } catch(e) {}
+  if (!NS_LANGS.some(l => l.code === langue)) langue = 'fr';   // langue masquée : retour au français
+
+  /* Pages par langue (26/11/2026) : les pages principales existent aussi en vrai dans
+     /lb/ /de/ /en/ /pt/ (écrites par traduire-pages.mjs, lisibles par Google).
+     Sur ces pages, la langue est celle de la page, et changer de langue = changer d'adresse. */
+  const PAGES_LANGUE = ['index.html', 'realisations.html', 'services.html', 'marketing.html', 'tarifs.html'];
+  const segs = location.pathname.split('/');
+  const fichier = segs.pop() || 'index.html';
+  const dossier = segs[segs.length - 1];
+  const statique = NS_LANGS.some(l => l.code === dossier && l.code !== 'fr') && document.documentElement.lang === dossier;
+  const traduite = PAGES_LANGUE.includes(fichier);
+  if (statique) langue = dossier;
+  function adresse(code){
+    const base = statique ? segs.slice(0, -1).join('/') + '/' : segs.join('/') + '/';
+    const f = fichier === 'index.html' ? '' : fichier;
+    return base + (code === 'fr' ? '' : code + '/') + f + location.search + location.hash;
+  }
+  // Page française traduite, visiteur qui avait choisi une autre langue : on l'y emmène
+  if (!statique && traduite && langue !== 'fr' && !window.NS_SANS_REDIRECTION) {
+    location.replace(adresse(langue));
+  }
 
   // Traduit une chaîne. Renvoie l'original si aucune traduction n'existe.
   window.nsT = function(txt){
@@ -627,8 +648,9 @@ const NS_I18N = {
   };
 
   window.nsSetLang = function(code){
+    try { localStorage.setItem('ns-lang', code); } catch(e) {}
+    if ((statique || traduite) && code !== langue) { location.href = adresse(code); return; }
     langue = code;
-    localStorage.setItem('ns-lang', code);
     window.nsRetranslate();
   };
 
@@ -645,7 +667,6 @@ const NS_I18N = {
         b.addEventListener('click', ()=> window.nsSetLang(b.dataset.lang));
       });
     }
-    memoriser(document.body);
-    if(langue !== 'fr') window.nsSetLang(langue); else appliquer();
+    window.nsRetranslate();   // passe aussi par les titres en bloc de i18n-v3.js
   });
 })();

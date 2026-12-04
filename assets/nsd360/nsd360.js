@@ -78,7 +78,7 @@ let swapTimer = 0;
 function swap2d(k) {
   const b = state.beats[k];
   stage.style.setProperty('--px', state.mobile ? '50%' : (b.side > 0 ? (b.wide ? '30%' : '66%') : (b.wide ? '30%' : '34%')));
-  const src = `assets/nsd360/ecrans/${b.screen}.webp`;
+  const src = `${window.NS_RACINE || ""}assets/nsd360/ecrans/${b.screen}.webp?v=2`;
   if (img2d.getAttribute('src') === src) return;
   img2d.style.opacity = 0; clearTimeout(swapTimer);
   swapTimer = setTimeout(() => { img2d.src = src; img2d.onload = () => (img2d.style.opacity = 1); }, reduced ? 0 : 180);
@@ -128,7 +128,7 @@ function start() {
   const gl = probe.getContext('webgl2') || probe.getContext('webgl');
   if (!gl) return;
   const plusTard = window.requestIdleCallback || (f => setTimeout(f, 600));
-  plusTard(() => import('./gimbal3d.js?v=9')
+  plusTard(() => import('./gimbal3d.js?v=10')
     .then(m => m.init(document.getElementById('gl'), state, stage))
     .then(() => { html.classList.add('x3d'); html.classList.remove('x2d'); })
     .catch(err => { console.warn('NSD 360 : 3D indisponible, image utilisée à la place.', err); }));

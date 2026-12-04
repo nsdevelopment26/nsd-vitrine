@@ -15,6 +15,32 @@
   if (typeof NS_I18N === 'undefined') return;
 
   const D = {
+  /* Descriptions des pages (balise meta, lue par Google), ajoutées le 26/11/2026 pour les pages /lb/ /de/ /en/ /pt/ */
+  "Studio digital au Luxembourg : sites sur mesure, boutiques, réservation et marketing pour commerces, restaurants et indépendants. Devis gratuit.": [
+    "Digital Studio zu Lëtzebuerg: Websäiten op Mooss, Online-Butteker, Reservatioun a Marketing fir Geschäfter, Restauranten a Selbststänneger. Gratis Devis.",
+    "Digitalstudio in Luxemburg: maßgeschneiderte Websites, Online-Shops, Reservierung und Marketing für Geschäfte, Restaurants und Selbstständige. Kostenloses Angebot.",
+    "Digital studio in Luxembourg: custom websites, online shops, booking and marketing for shops, restaurants and independents. Free quote.",
+    "Estúdio digital no Luxemburgo: sites à medida, lojas online, reservas e marketing para comércios, restaurantes e independentes. Orçamento grátis."],
+  "Une année au Luxembourg, besoin après besoin : à chaque étape, le site imaginé par NS Development pour ce métier, et MB Cars, notre client en ligne.": [
+    "E Joer zu Lëtzebuerg, Besoin no Besoin: bei all Etapp d'Websäit, déi NS Development fir dëse Beruff erdacht huet, a MB Cars, eise Client deen online ass.",
+    "Ein Jahr in Luxemburg, Bedarf für Bedarf: zu jeder Etappe die Website, die NS Development für diese Branche entworfen hat, und MB Cars, unser Kunde, der bereits online ist.",
+    "A year in Luxembourg, one need after another: at each step, the site NS Development designed for that trade, plus MB Cars, our client already online.",
+    "Um ano no Luxemburgo, necessidade após necessidade: em cada etapa, o site que a NS Development imaginou para essa profissão, e a MB Cars, o nosso cliente já online."],
+  "Sites sur mesure, boutiques et réservation, marketing digital, identité et contenus, référencement local, hébergement au Luxembourg et espace client.": [
+    "Websäiten op Mooss, Butteker a Reservatioun, digitale Marketing, Identitéit an Inhalter, lokal SEO, Hosting zu Lëtzebuerg a Client-Beräich.",
+    "Maßgeschneiderte Websites, Shops und Reservierung, digitales Marketing, Identität und Inhalte, lokales SEO, Hosting in Luxemburg und Kundenbereich.",
+    "Custom websites, shops and booking, digital marketing, identity and content, local SEO, hosting in Luxembourg and a client area.",
+    "Sites à medida, lojas e reservas, marketing digital, identidade e conteúdos, SEO local, alojamento no Luxemburgo e área de cliente."],
+  "NSD 360 : on vient chez vous chaque semaine. Stratégie, vidéos, réseaux sociaux, publicité Meta, fiche Google et fichier clients, un seul interlocuteur.": [
+    "NSD 360: mir kommen all Woch bei Iech. Strategie, Videoen, sozial Netzwierker, Meta-Reklamm, Google-Fiche a Clientsfichier, een eenzege Kontakt.",
+    "NSD 360: Wir kommen jede Woche zu Ihnen. Strategie, Videos, soziale Netzwerke, Meta-Werbung, Google-Unternehmensprofil und Kundendatei, ein einziger Ansprechpartner.",
+    "NSD 360: we come to you every week. Strategy, videos, social media, Meta ads, Google Business Profile and customer list, one single contact.",
+    "NSD 360: vamos até si todas as semanas. Estratégia, vídeos, redes sociais, publicidade Meta, ficha Google e ficheiro de clientes, um só interlocutor."],
+  "Sites web à partir de 990 € HT au Luxembourg. Choisissez votre type de site, vérifiez votre nom de domaine, devis gratuit sous 24 h.": [
+    "Websäiten ab 990 € ouni TVA zu Lëtzebuerg. Wielt Ären Typ vu Websäit, iwwerpréift Ären Domain, gratis Devis bannent 24 Stonnen.",
+    "Websites ab 990 € zzgl. MwSt. in Luxemburg. Wählen Sie Ihre Website-Art, prüfen Sie Ihren Domainnamen, kostenloses Angebot innerhalb von 24 Stunden.",
+    "Websites from €990 excl. VAT in Luxembourg. Choose your type of site, check your domain name, free quote within 24 hours.",
+    "Sites a partir de 990 € sem IVA no Luxemburgo. Escolha o tipo de site, verifique o seu nome de domínio, orçamento grátis em 24 h."],
   /* En-tête, menu */
   "Aller au contenu": ["Op den Inhalt", "Zum Inhalt", "Skip to content", "Ir para o conteúdo"],
   "Projets": ["Projeten", "Projekte", "Projects", "Projetos"],
@@ -610,6 +636,11 @@
   "Qui décroche": ["Deen ofhëlt", "Der abnimmt", "Who picks up", "Que atende"],
   "Deux associés, au Luxembourg : l'un conçoit, développe et filme, l'autre conseille et suit chaque client.": ["Zwee Associéen, zu Lëtzebuerg: deen een entwérft, programméiert a filmt, deen aneren beréit a suivéiert all Client.", "Zwei Partner in Luxemburg: Einer entwirft, entwickelt und filmt, der andere berät und betreut jeden Kunden.", "Two partners, in Luxembourg: one designs, builds and films, the other advises and looks after every client.", "Dois sócios, no Luxemburgo: um concebe, desenvolve e filma, o outro aconselha e acompanha cada cliente."],
   "Les premiers concepts": ["Déi éischt Konzepter", "Die ersten Konzepte", "The first concepts", "Os primeiros conceitos"],
+  "On décroche, on rappelle et on suit chaque dossier. Pas de standard, pas d'intermédiaire.": ["Mir huelen of, ruffen zréck a suivéieren all Dossier. Keng Zentral, keen Tëschenhändler.", "Wir nehmen ab, rufen zurück und betreuen jedes Projekt. Keine Zentrale, kein Vermittler.", "We pick up, call back and follow every file. No switchboard, no middleman.", "Atendemos, ligamos de volta e acompanhamos cada processo. Sem central, sem intermediários."],
+  "Une équipe au Luxembourg qui conçoit, développe, filme, et suit chaque client du premier appel à la mise en ligne.": ["Eng Equipe zu Lëtzebuerg, déi konzipéiert, entwéckelt, filmt an all Client vum éischten Uruff bis zur Online-Stellung begleet.", "Ein Team in Luxemburg, das konzipiert, entwickelt, filmt und jeden Kunden vom ersten Anruf bis zum Go-live begleitet.", "A team in Luxembourg that designs, builds, films, and follows every client from the first call to launch.", "Uma equipa no Luxemburgo que concebe, desenvolve, filma e acompanha cada cliente desde a primeira chamada até à publicação."],
+  "Appel ou WhatsApp": ["Uruff oder WhatsApp", "Anruf oder WhatsApp", "Call or WhatsApp", "Chamada ou WhatsApp"],
+  "Par téléphone": ["Per Telefon", "Per Telefon", "By phone", "Por telefone"],
+  "Vous avez déjà envoyé plusieurs demandes. On vous répond très vite, ou appelez-nous au +352 691 144 753.": ["Dir hutt schonn e puer Ufroen geschéckt. Mir äntweren ganz séier, oder rufft eis un op +352 691 144 753.", "Sie haben bereits mehrere Anfragen gesendet. Wir antworten sehr bald, oder rufen Sie uns an: +352 691 144 753.", "You've already sent several requests. We'll reply very soon, or call us on +352 691 144 753.", "Já enviou vários pedidos. Respondemos muito em breve, ou ligue-nos para o +352 691 144 753."],
   "Sam, votre contact": ["De Sam, Äre Kontakt", "Sam, Ihr Ansprechpartner", "Sam, your contact", "Sam, o seu contacto"],
   "Votre demande nous arrive directement. Vos données servent seulement à vous répondre (": ["Är Ufro kënnt direkt bei eis un. Är Donnéeë déngen nëmmen, fir Iech z'äntweren (", "Ihre Anfrage kommt direkt bei uns an. Ihre Daten dienen nur dazu, Ihnen zu antworten (", "Your request reaches us directly. Your data is only used to reply to you (", "O seu pedido chega-nos diretamente. Os seus dados servem apenas para lhe responder ("],
   "confidentialité": ["Dateschutz", "Datenschutz", "privacy", "privacidade"],

@@ -326,7 +326,7 @@
     // 429 : plafond atteint. Ce n'est pas une panne : on dit quoi faire.
     if (rep.status === 429) {
       const e = new Error('plafond');
-      e.messageVisiteur = "J'ai beaucoup discuté aujourd'hui ! Pour aller plus loin, Sam vous répond directement au +352 621 757 113, ou par e-mail à info@nsdevelopment.lu.";
+      e.messageVisiteur = "J'ai beaucoup discuté aujourd'hui ! Pour aller plus loin, on vous répond directement au +352 691 144 753, ou par e-mail à info@nsdevelopment.lu.";
       throw e;
     }
     const o = rep.ok ? await rep.json() : null;
