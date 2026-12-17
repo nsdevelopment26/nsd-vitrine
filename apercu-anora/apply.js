@@ -1,11 +1,11 @@
-/* ANORA · candidature en 4 étapes, envoyée directement dans le Google Forms
-   « ENVIE DE DEVENIR CRÉATRICE DE CONTENU ? » (réponses visibles dans l'onglet Réponses du formulaire). */
+/* ANORA · candidature en 4 étapes, envoyée par NOTRE serveur (candidature.php sur le Plesk d'anora.lu),
+   qui la sauvegarde et l'envoie par e-mail à hello@anora.lu. Aucun service tiers (décision de Nelson, 17/12/2026).
+   Tant que le site n'est pas servi depuis anora.lu (pas de PHP sur GitHub Pages), la dernière étape
+   copie les réponses et ouvre un message privé Instagram vers @anora.lu. */
 (function(){
-  var ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSeBm1EmQGHxyCij71jIV6C6Oo8cg5Fvvi3m8SyyZS5wNvLaQA/formResponse";
-  var E = { name:"entry.877086558", birth:"entry.1498135098", langs:"entry.1560654420", social:"entry.1424661284",
-            phone:"entry.659257278", tiktok:"entry.2606285", income:"entry.880892060", address:"entry.1472054144",
-            nudity:"entry.880777111", more:"entry.200317690" };
-
+  var ENDPOINT = "candidature.php";
+  var SERVER = /(^|\.)anora\.lu$/.test(location.hostname);
+  var DM = "https://ig.me/m/anora.lu", TG = "https://t.me/anora_lu";
   var D = window.ANORA_I18N, codes = Object.keys(D);
   var form = document.getElementById("form"), steps = [].slice.call(form.querySelectorAll(".step"));
   var sel = document.getElementById("lang"), cur = 0, lang = "en";
@@ -93,37 +93,55 @@
   /* ---------- envoi ---------- */
   function val(n){ var el=form.querySelector('[name="'+n+'"]:checked') || form.querySelector('[name="'+n+'"]'); return el ? el.value.trim() : ""; }
   function fr(d){ var p=d.split("-"); return p[2]+"/"+p[1]+"/"+p[0]; }
+  function data(){
+    return { name:val("name"), birth:birth.value, langs:val("langs"), ig:val("ig"), tt:val("tt"), phone:val("phone"),
+      address:val("address"), tiktok:val("tiktok"), income:val("income"), nudity:val("nudity"), more:val("more"),
+      lang:D[lang].name, consent:document.getElementById("q-consent").checked,
+      website:(form.querySelector('[name="website"]')||{}).value||"" };
+  }
+  function summary(x){
+    return ["JOIN · ANORA application",
+      "Name: "+x.name, "Age: "+age()+" (born "+fr(x.birth)+")", "Languages: "+x.langs,
+      "Instagram: "+(x.ig||"-"), "TikTok: "+(x.tt||"-"), "Phone: "+x.phone, "Address: "+x.address,
+      "Several TikToks a day: "+x.tiktok, "Monthly income: "+x.income, "Nudity: "+x.nudity,
+      "More: "+(x.more||"-"), "Form language: "+x.lang].join("\n");
+  }
+  function copy(t){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t).catch(function(){ return fallback(t); });
+    return Promise.resolve(fallback(t));
+  }
+  function fallback(t){ var a=document.createElement("textarea"); a.value=t; a.setAttribute("readonly",""); a.style.cssText="position:fixed;opacity:0"; document.body.appendChild(a); a.select(); try{document.execCommand("copy");}catch(e){} a.remove(); }
+  function showDone(title, text, btnText, href, extra){
+    var d = document.getElementById("done");
+    d.querySelector("h2").textContent = title;
+    d.querySelector("p:not(.mark)").textContent = text;
+    var a = d.querySelector(".btn"); a.href = href; a.querySelector("span").textContent = btnText;
+    var x = document.getElementById("done-extra"); x.innerHTML = extra || "";
+    form.hidden = true; d.hidden = false; d.focus();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
   var sending = false;
   form.addEventListener("submit", function(e){
     e.preventDefault();
     if (sending) return;
     if (!check(steps[cur])) return;
     if (cur < steps.length-1){ go(cur+1); return; }
+    var x = data();
 
-    var ig=val("ig"), tt=val("tt"), social=[];
-    if (ig) social.push("Instagram : " + ig);
-    if (tt) social.push("TikTok : " + tt);
-    var body = new URLSearchParams();
-    body.append(E.name, val("name"));
-    body.append(E.birth, age() + " ans · né(e) le " + fr(birth.value));
-    body.append(E.langs, val("langs"));
-    body.append(E.social, social.join(" · "));
-    body.append(E.phone, val("phone"));
-    body.append(E.tiktok, val("tiktok"));
-    body.append(E.income, val("income"));
-    body.append(E.address, val("address"));
-    body.append(E.nudity, val("nudity"));
-    body.append(E.more, "[Formulaire du site, langue : " + D[lang].name + "] " + val("more"));
-    body.append("fvv","1"); body.append("pageHistory","0");
+    if (!SERVER){
+      var s = summary(x);
+      copy(s);
+      window.open(DM, "_blank", "noopener");
+      showDone(t("dm_t"), t("dm_p"), t("dm_btn"), DM,
+        '<a class="alt alt--light" href="'+TG+'" target="_blank" rel="noopener">'+t("dm_tg")+'</a>');
+      return;
+    }
 
     sending = true; form.classList.add("is-sending"); nextT.textContent = t("sending");
     document.getElementById("send-err").textContent = "";
-    fetch(ACTION, { method:"POST", mode:"no-cors", body: body })
-      .then(function(){
-        form.hidden = true;
-        var d = document.getElementById("done"); d.hidden = false; d.focus();
-        window.scrollTo({top:0, behavior:"smooth"});
-      })
+    fetch(ENDPOINT, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(x) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok || !j.ok) throw new Error(j.error||r.status); }); })
+      .then(function(){ showDone(t("done_t"), t("done_p"), t("follow"), "https://www.instagram.com/anora.lu/"); })
       .catch(function(){
         sending = false; form.classList.remove("is-sending"); render();
         document.getElementById("send-err").textContent = t("err_send");
