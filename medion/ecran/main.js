@@ -95,6 +95,12 @@
       else { vb.textContent = fv(vues); vb.setAttribute("data-affiche", vues); }
       el.querySelector("small").textContent = r ? nb.format(r.partages || 0) + " partages · publié le " + jourCourt(r.publie_le) : "";
     });
+    var bz = donnees.business || {}, ca = $(".tuile.ca");
+    if (ca && bz.ca_ht_mois != null) {
+      var obj = bz.objectif_ca || 15000;
+      ca.querySelector(".rempli").style.transform = "scaleX(" + Math.min(1, bz.ca_ht_mois / obj).toFixed(3) + ")";
+      $("#ca-reste").textContent = bz.ca_ht_mois >= obj ? "objectif " + euro.format(obj) + " atteint" : Math.round(bz.ca_ht_mois / obj * 100) + " % de " + euro.format(obj);
+    }
     surveillerPaliers();
     var age = Math.round((maintenant() - new Date(donnees.date)) / 60000);
     $("#maj").textContent = DEMO ? "exemple" : age < 2 ? "chiffres à jour" : "chiffres d'il y a " + (age < 120 ? age + " min" : Math.round(age / 60) + " h");
@@ -109,7 +115,7 @@
     courant = n; var t = tableaux[n];
     // la page qui arrive rejoue tout : compteurs depuis zéro, jauge vidée puis remplie (animations CSS relancées par .actif)
     Array.prototype.forEach.call(t.querySelectorAll("[data-v], .reel b"), function (el) { el.setAttribute("data-affiche", 0); });
-    Array.prototype.forEach.call(t.querySelectorAll(".jauge .rempli"), function (r) {
+    Array.prototype.forEach.call(t.querySelectorAll(".rempli"), function (r) {
       r.style.transition = "none"; r.style.transform = "scaleX(0)"; void r.offsetWidth; r.style.transition = "";
     });
     t.classList.add("actif"); points[n].classList.add("actif");
@@ -216,7 +222,26 @@
            meilleur_reel: { legende: "Comment la lumière transporte-t-elle vos informations dans d…", miniature: null, vues: 89, partages: 0, publie_le: "2026-12-20T07:00:32Z" },
            par_jour: [{ vues: 25 }, { vues: 11 }, { vues: 14 }, { vues: 8 }, { vues: 254 }, { vues: 152 }, { vues: 241 }] },
     anora: { abonnes: 17065, gagnes_7j: null, objectif: { cible: 25000, echeance: "2027-01-31" } },
-    business: { facture_mois: 0, encaisse_mois: 0, clients_actifs: 1, devis_attente: 1, demandes_site_7j: 1 } };
+    business: { facture_mois: 0, ca_ht_mois: 0, objectif_ca: 15000, encaisse_mois: 0, clients_actifs: 1, devis_attente: 1, demandes_site_7j: 1 } };
+
+  // ------------------------------------------------------------ compte à rebours (choisi par Nelson le 20/12) :
+  // Nouvel an 2027, puis les objectifs du 31 janvier (10 000 NSD, 25 000 ANORA). Heures de Luxembourg, en UTC ici.
+  var ECHEANCES = [
+    { titre: "Nouvel an 2027", texte: "Bonne année 2027 !", quand: Date.UTC(2026, 11, 31, 23, 0) },
+    { titre: "objectifs du 31 janvier", texte: "10 000 abonnés NSD · 25 000 ANORA", quand: Date.UTC(2027, 0, 31, 22, 59) }
+  ];
+  function rebours() {
+    var t = maintenant(), a = ECHEANCES.filter(function (e) { return e.quand > t; });
+    var e = a[0] || ECHEANCES[ECHEANCES.length - 1], r = Math.max(0, e.quand - t);
+    $("#rebours-titre").textContent = e.titre;
+    $("#rb-j").textContent = Math.floor(r / 864e5); $("#rb-h").textContent = deux(Math.floor(r / 36e5) % 24);
+    $("#rb-m").textContent = deux(Math.floor(r / 6e4) % 60); $("#rb-s").textContent = deux(Math.floor(r / 1e3) % 60);
+    var s = a[1], el = $("#rebours-suite");
+    el.classList.toggle("vide", !s);
+    if (s) { el.querySelector("p").textContent = "Ensuite : " + s.texte; el.querySelector("b").textContent = "dans " + Math.ceil((s.quand - t) / 864e5) + " jours"; }
+  }
+  setInterval(function () { if (tableaux[courant].classList.contains("rebours-t")) rebours(); }, 1000);
+  rebours();
 
   // ------------------------------------------------------------ alertes : demande, paiement, devis signé, palier
   function jourCourt(iso) { var d = lux(new Date(iso).getTime()); return d.jour + " " + MOIS[d.mois]; }

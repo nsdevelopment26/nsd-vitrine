@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Écran NSD</title>
 <link rel="icon" href="icone.png">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <canvas id="peinture"></canvas>
@@ -52,7 +52,20 @@
       <div class="tuile"><span>Clients actifs</span><b data-v="business.clients_actifs">·</b><small>sous contrat</small></div>
       <div class="tuile"><span>Devis en attente</span><b data-v="business.devis_attente">·</b><small>réponse attendue</small></div>
       <div class="tuile"><span>Demandes du site</span><b data-v="business.demandes_site_7j">·</b><small>sur 7 jours</small></div>
+      <div class="tuile ca"><span>CA du mois · HT</span><b data-v="business.ca_ht_mois" data-euro>·</b>
+        <div class="mini-jauge"><div class="rempli"></div></div><small id="ca-reste"></small></div>
     </div>
+  </section>
+
+  <section class="tableau rebours-t" data-duree="14">
+    <div class="etiquette"><b></b>Compte à rebours · <span id="rebours-titre"></span></div>
+    <div class="rebours">
+      <div class="case"><b id="rb-j">·</b><span>jours</span></div>
+      <div class="case"><b id="rb-h">·</b><span>heures</span></div>
+      <div class="case"><b id="rb-m">·</b><span>minutes</span></div>
+      <div class="case"><b id="rb-s">·</b><span>secondes</span></div>
+    </div>
+    <div class="rebours-suite" id="rebours-suite"><p></p><b></b></div>
   </section>
 
   <div id="bas">
@@ -67,6 +80,6 @@
 <div id="code"><form><p>Code de l'écran</p><input autocomplete="off" spellcheck="false"><button>OK</button>
   <small>Une seule fois. Tom te l'a donné.</small></form></div>
 <script src="peinture.js"></script>
-<script src="main.js?v=10"></script>
+<script src="main.js?v=11"></script>
 </body>
 </html>

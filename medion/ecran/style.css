@@ -44,13 +44,13 @@ canvas { position: absolute; left: 0; top: 0; transition: opacity 1.2s ease; }
 .anora-t .cotes { top: 470px; }
 
 /* business : tuiles */
-.tuiles { position: absolute; left: 160px; right: 160px; top: 410px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
-.tuile { border: 4px solid var(--encre); border-radius: 30px; padding: 30px 34px 34px; background: #fff; box-shadow: 9px 10px 0 var(--encre); }
+.tuiles { position: absolute; left: 160px; right: 160px; top: 385px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.tuile { border: 4px solid var(--encre); border-radius: 30px; padding: 24px 32px 26px; background: #fff; box-shadow: 9px 10px 0 var(--encre); }
 .tuile:nth-child(1) { background: var(--jaune); } .tuile:nth-child(2) { background: var(--menthe); }
 .tuile:nth-child(3) { background: var(--lilas); } .tuile:nth-child(4) { background: var(--peche); } .tuile:nth-child(5) { background: var(--rose); }
 .tuile:nth-child(1), .tuile:nth-child(2) { grid-column: span 1; }
 .tuile span { display: block; font: 700 24px/1.1 "Bricolage"; letter-spacing: .06em; text-transform: uppercase; }
-.tuile b { display: block; font: 800 88px/1 "Bricolage"; letter-spacing: -.045em; margin-top: 14px; font-variant-numeric: tabular-nums; }
+.tuile b { display: block; font: 800 76px/1 "Bricolage"; letter-spacing: -.045em; margin-top: 10px; font-variant-numeric: tabular-nums; }
 .tuile small { display: block; font: italic 400 30px/1.1 "Instrument", serif; margin-top: 8px; }
 
 /* meilleurs reels : deux cartes, miniature verticale + accroche */
@@ -117,3 +117,26 @@ canvas { position: absolute; left: 0; top: 0; transition: opacity 1.2s ease; }
 .tableau.actif .barres i:nth-child(3) { animation-delay: .57s; } .tableau.actif .barres i:nth-child(4) { animation-delay: .63s; }
 .tableau.actif .barres i:nth-child(5) { animation-delay: .69s; } .tableau.actif .barres i:nth-child(6) { animation-delay: .75s; }
 .tableau.actif .barres i:nth-child(7) { animation-delay: .81s; }
+
+/* ---- CA du mois : 6e tuile avec mini jauge vers l'objectif mensuel */
+.tuile.ca { background: #fff; }
+.mini-jauge { height: 20px; margin-top: 12px; border: 4px solid var(--encre); border-radius: 99px; background: var(--creme); overflow: hidden; }
+.mini-jauge .rempli { height: 100%; width: 100%; background: var(--corail); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.6s cubic-bezier(.2,.8,.2,1) .55s; }
+
+/* ---- compte à rebours : quatre cases (jours, heures, minutes, secondes) + l'échéance suivante en bandeau */
+.rebours { position: absolute; left: 160px; right: 160px; top: 400px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; }
+.case { border: 4px solid var(--encre); border-radius: 30px; padding: 26px 20px 30px; text-align: center; box-shadow: 9px 10px 0 var(--encre); }
+.case:nth-child(1) { background: var(--jaune); } .case:nth-child(2) { background: var(--rose); }
+.case:nth-child(3) { background: var(--menthe); } .case:nth-child(4) { background: var(--lilas); }
+.case b { display: block; font: 800 190px/1 "Bricolage"; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.case span { display: block; font: italic 400 46px/1 "Instrument", serif; margin-top: 6px; }
+.rebours-suite { position: absolute; left: 160px; right: 160px; top: 790px; display: flex; justify-content: space-between; align-items: baseline;
+  border: 4px solid var(--encre); border-radius: 26px; padding: 22px 34px; background: #fff; box-shadow: 8px 9px 0 var(--encre); }
+.rebours-suite p { margin: 0; font: italic 400 42px/1.1 "Instrument", serif; }
+.rebours-suite b { font: 800 50px/1 "Bricolage"; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.rebours-suite.vide { display: none; }
+.tableau.actif .case, .tableau.actif .rebours-suite { animation: monter .8s cubic-bezier(.25,1,.5,1) both; }
+.tableau.actif .case:nth-child(1) { animation-delay: .1s; } .tableau.actif .case:nth-child(2) { animation-delay: .18s; }
+.tableau.actif .case:nth-child(3) { animation-delay: .26s; } .tableau.actif .case:nth-child(4) { animation-delay: .34s; }
+.tableau.actif .rebours-suite { animation-delay: .44s; }
+.tableau.actif .tuile:nth-child(6) { animation-delay: .66s; }
