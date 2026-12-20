@@ -89,7 +89,10 @@
       if (!el) return;
       el.querySelector(".vignette").style.backgroundImage = r && r.miniature ? 'url("' + r.miniature + '")' : "none";
       el.querySelector("p").textContent = r ? (r.legende || "(sans légende)") : "Pas encore de reel cette semaine";
-      el.querySelector("b").textContent = r ? nb.format(r.vues || 0) + " vues" : "";
+      var vb = el.querySelector("b"), vues = r ? r.vues || 0 : 0, fv = function (n) { return nb.format(n) + " vues"; };
+      if (!r) vb.textContent = "";
+      else if (el.closest(".tableau.actif")) compter(vb, vues, fv);
+      else { vb.textContent = fv(vues); vb.setAttribute("data-affiche", vues); }
       el.querySelector("small").textContent = r ? nb.format(r.partages || 0) + " partages · publié le " + jourCourt(r.publie_le) : "";
     });
     surveillerPaliers();
@@ -104,6 +107,11 @@
   function montrer(n) {
     tableaux[courant].classList.remove("actif"); points[courant].classList.remove("actif");
     courant = n; var t = tableaux[n];
+    // la page qui arrive rejoue tout : compteurs depuis zéro, jauge vidée puis remplie (animations CSS relancées par .actif)
+    Array.prototype.forEach.call(t.querySelectorAll("[data-v], .reel b"), function (el) { el.setAttribute("data-affiche", 0); });
+    Array.prototype.forEach.call(t.querySelectorAll(".jauge .rempli"), function (r) {
+      r.style.transition = "none"; r.style.transform = "scaleX(0)"; void r.offsetWidth; r.style.transition = "";
+    });
     t.classList.add("actif"); points[n].classList.add("actif");
     document.body.className = t.getAttribute("data-classe") || "";
     afficher();

@@ -34,7 +34,7 @@ canvas { position: absolute; left: 0; top: 0; transition: opacity 1.2s ease; }
 .cote b.plus { color: #0E8F5B; } .cote b.moins { color: var(--corail); }
 .jauge { position: absolute; left: 160px; right: 160px; top: 830px; }
 .jauge .piste { height: 34px; border: 4px solid var(--encre); border-radius: 99px; background: #fff; overflow: hidden; }
-.jauge .rempli { height: 100%; width: 100%; background: var(--corail); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.6s cubic-bezier(.2,.8,.2,1); }
+.jauge .rempli { height: 100%; width: 100%; background: var(--corail); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.6s cubic-bezier(.2,.8,.2,1) .45s; }
 .jauge p { display: flex; justify-content: space-between; margin: 14px 4px 0; font: 700 25px/1.2 "Bricolage"; opacity: .75; }
 .barres { display: flex; align-items: flex-end; gap: 8px; height: 70px; margin-top: 10px; }
 .barres i { flex: 1; background: var(--jaune); border: 3px solid var(--encre); border-radius: 8px 8px 3px 3px; min-height: 6px; }
@@ -95,3 +95,25 @@ canvas { position: absolute; left: 0; top: 0; transition: opacity 1.2s ease; }
 #code input { font: 800 34px/1 "Bricolage"; padding: 16px 24px; border: 4px solid var(--encre); border-radius: 18px; width: 360px; text-align: center; }
 #code button { font: 800 30px/1 "Bricolage"; padding: 18px 30px; margin-left: 12px; border: 0; border-radius: 99px; background: var(--encre); color: var(--creme); }
 #code small { display: block; margin-top: 18px; font: 700 20px/1.3 "Bricolage"; opacity: .6; }
+
+/* ---- entrée de chaque page (rejouée à chaque arrivée, en rotation comme au doigt) : éléments qui montent en cascade,
+   barres qui poussent ; compteurs et jauge repartent de zéro dans main.js. Transform et opacité seulement (Pentium). */
+@keyframes monter { from { opacity: 0; transform: translateY(46px); } to { opacity: 1; transform: none; } }
+@keyframes pousser { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes apparaitre { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: none; } }
+.tableau.actif .etiquette, .tableau.actif .chiffre, .tableau.actif .cote, .tableau.actif .jauge, .tableau.actif .tuile,
+.tableau.actif .reel, .tableau.actif .marque-anora, .tableau.actif h1 { animation: monter .8s cubic-bezier(.25,1,.5,1) both; }
+.tableau.actif .logo { animation: apparaitre 1s cubic-bezier(.25,1,.5,1) both; }
+.tableau.actif .chiffre, .tableau.actif h1 { animation-delay: .08s; }
+.tableau.actif .marque-anora { animation-delay: .14s; }
+.tableau.actif .cote:nth-child(1), .tableau.actif .reel:nth-child(1), .tableau.actif .tuile:nth-child(1) { animation-delay: .16s; }
+.tableau.actif .cote:nth-child(2), .tableau.actif .reel:nth-child(2), .tableau.actif .tuile:nth-child(2) { animation-delay: .26s; }
+.tableau.actif .tuile:nth-child(3) { animation-delay: .36s; }
+.tableau.actif .tuile:nth-child(4) { animation-delay: .46s; }
+.tableau.actif .tuile:nth-child(5) { animation-delay: .56s; }
+.tableau.actif .jauge { animation-delay: .34s; }
+.tableau.actif .barres i { transform-origin: 50% 100%; animation: pousser .7s cubic-bezier(.25,1,.5,1) both; }
+.tableau.actif .barres i:nth-child(1) { animation-delay: .45s; } .tableau.actif .barres i:nth-child(2) { animation-delay: .51s; }
+.tableau.actif .barres i:nth-child(3) { animation-delay: .57s; } .tableau.actif .barres i:nth-child(4) { animation-delay: .63s; }
+.tableau.actif .barres i:nth-child(5) { animation-delay: .69s; } .tableau.actif .barres i:nth-child(6) { animation-delay: .75s; }
+.tableau.actif .barres i:nth-child(7) { animation-delay: .81s; }
