@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Écran NSD · installation</title>
+<link rel="icon" href="ecran/icone.png">
+<style>
+  @font-face { font-family: "Bricolage"; src: url("ecran/polices/BricolageGrotesque-800.ttf"); font-weight: 800; }
+  @font-face { font-family: "Bricolage"; src: url("ecran/polices/BricolageGrotesque-700.ttf"); font-weight: 700; }
+  @font-face { font-family: "Instrument"; src: url("ecran/polices/InstrumentSerif-Italic.ttf"); font-style: italic; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #FFF4E4; color: #151515; font: 700 20px/1.4 "Bricolage", system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 72px 32px; }
+  img { width: 150px; display: block; margin-bottom: 40px; }
+  h1 { font-weight: 800; font-size: 64px; line-height: .95; letter-spacing: -.045em; margin: 0 0 16px; }
+  h1 em { display: block; font: italic 400 1.1em/.95 "Instrument", serif; letter-spacing: -.01em; }
+  p.chapo { opacity: .7; margin: 0 0 40px; }
+  a.bouton { display: inline-block; background: #151515; color: #FFF4E4; text-decoration: none; font-weight: 800; font-size: 26px;
+    padding: 22px 38px; border-radius: 999px; box-shadow: 6px 7px 0 #FF4F1F; transition: transform .15s, box-shadow .15s; }
+  a.bouton:hover { transform: translate(-2px, -2px); box-shadow: 8px 9px 0 #FF4F1F; }
+  ol { margin: 48px 0 0; padding: 0; list-style: none; counter-reset: e; }
+  li { counter-increment: e; position: relative; padding: 0 0 22px 64px; }
+  li::before { content: counter(e); position: absolute; left: 0; top: -4px; width: 42px; height: 42px; border-radius: 50%;
+    border: 3px solid #151515; display: grid; place-items: center; font-weight: 800; }
+  li:nth-child(1)::before { background: #FFC531; } li:nth-child(2)::before { background: #9EE6C8; }
+  li:nth-child(3)::before { background: #FF7EB9; } li:nth-child(4)::before { background: #CDB8FF; }
+  small { display: block; font-weight: 700; opacity: .6; font-size: 17px; }
+  p.bas { margin-top: 32px; font-size: 17px; opacity: .6; }
+  p.bas a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <img src="ecran/logo-noir.svg" alt="NS Development">
+  <h1>Écran NSD<em>en vitrine sur ce PC.</em></h1>
+  <p class="chapo">Une seule fois. Ensuite le PC affiche l'écran NSD tout seul, à chaque démarrage, sans jamais s'éteindre.</p>
+  <a class="bouton" href="installer-ecran-nsd.bat" download>Télécharger l'installation</a>
+  <ol>
+    <li>Si Chrome demande, cliquer sur <b>Conserver</b>.</li>
+    <li>Ouvrir le fichier téléchargé.<small>Si Windows affiche « Windows a protégé votre ordinateur » : Informations complémentaires, puis Exécuter quand même.</small></li>
+    <li>Répondre <b>Oui</b> quand Windows demande l'autorisation.</li>
+    <li>C'est fini : l'écran NSD s'ouvre en plein écran.<small>Pour en sortir : Alt + F4. Pour le relancer : raccourci « Ecran NSD » sur le bureau.</small></li>
+  </ol>
+  <p class="bas">Voir l'écran sans rien installer : <a href="ecran/">l'écran NSD</a>.</p>
+</main>
+</body>
+</html>
