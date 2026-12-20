@@ -3,6 +3,7 @@
    Instagram ANORA (même style que NSD), le business du mois. En bas, fixe : météo de Luxembourg et heure.
    Chiffres : fonction Pilotage « ecran-vitrine » toutes les 5 min (que des totaux), protégée par le code de l'écran,
    tapé une fois par Nelson et gardé dans le navigateur. Derniers chiffres gardés aussi : sans réseau, l'écran les montre.
+   On change de page en glissant du doigt (ou flèches du clavier), la rotation reprend 60 s après.
    Alertes (lues chaque minute) : nouvelle demande client, paiement reçu, devis signé, palier de 100 abonnés NSD ou ANORA :
    carte plein écran, petit carillon et confettis. Tableau « meilleur reel de la semaine » pour NSD et ANORA.
    Pensé pour un petit Pentium : 30 images/s au plus, rechargement à 4 h. */
@@ -74,7 +75,7 @@
       var c = donnees[k], j = document.querySelector('[data-jauge="' + k + '"]');
       if (!c || !c.objectif || c.abonnes == null) return;
       var cible = c.objectif.cible, ech = new Date(c.objectif.echeance + "T23:59:00");
-      var jours = Math.max(1, Math.ceil((ech - Date.now()) / 864e5)), manque = Math.max(0, cible - c.abonnes);
+      var jours = Math.max(1, Math.ceil((ech - maintenant()) / 864e5)), manque = Math.max(0, cible - c.abonnes);
       j.querySelector(".rempli").style.transform = "scaleX(" + Math.min(1, c.abonnes / cible).toFixed(3) + ")";
       var p = j.querySelectorAll("p span");
       p[0].textContent = "Objectif " + nb.format(cible) + " au " + ech.getDate() + " " + MOIS[ech.getMonth()];
@@ -92,7 +93,7 @@
       el.querySelector("small").textContent = r ? nb.format(r.partages || 0) + " partages · publié le " + jourCourt(r.publie_le) : "";
     });
     surveillerPaliers();
-    var age = Math.round((Date.now() - new Date(donnees.date)) / 60000);
+    var age = Math.round((maintenant() - new Date(donnees.date)) / 60000);
     $("#maj").textContent = DEMO ? "exemple" : age < 2 ? "chiffres à jour" : "chiffres d'il y a " + (age < 120 ? age + " min" : Math.round(age / 60) + " h");
   }
 
@@ -111,6 +112,26 @@
   }
   var minuteur = null;
   window.__ecran = { montrer: montrer };   // contrôle des captures
+
+  // glisser du doigt (écran tactile du Medion) ou flèches du clavier : page suivante / précédente.
+  // Après un changement à la main, la page reste 60 s avant que la rotation reprenne.
+  function aLaMain(sens) {
+    if ($("#code").classList.contains("ouvert")) return;
+    montrer((courant + sens + tableaux.length) % tableaux.length);
+    clearTimeout(minuteur);
+    minuteur = setTimeout(function () { montrer((courant + 1) % tableaux.length); }, 60000);
+  }
+  var x0 = null, y0 = null;
+  document.addEventListener("pointerdown", function (e) { x0 = e.clientX; y0 = e.clientY; });
+  document.addEventListener("pointerup", function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) aLaMain(dx < 0 ? 1 : -1);
+  });
+  document.addEventListener("pointercancel", function () { x0 = null; });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") aLaMain(1); else if (e.key === "ArrowLeft") aLaMain(-1);
+  });
 
   // ------------------------------------------------------------ météo (Open-Meteo, sans clé) et heure
   var JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
@@ -142,12 +163,23 @@
       }).catch(function () {});
   }
   function deux(n) { return (n < 10 ? "0" : "") + n; }
+  // Heure exacte : l'horloge du Medion peut être fausse (heure ou fuseau). On la recale sur l'en-tête Date
+  // du serveur (lu avec version.txt, toutes les 5 min) et on affiche toujours l'heure de Luxembourg.
+  var decalage = 0;
+  function maintenant() { return Date.now() + decalage; }
+  var FMT = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Luxembourg", year: "numeric", month: "numeric", day: "numeric",
+    hour: "numeric", minute: "numeric", weekday: "short", hourCycle: "h23" });
+  var JSEM = { "dim.": 0, "lun.": 1, "mar.": 2, "mer.": 3, "jeu.": 4, "ven.": 5, "sam.": 6 };
+  function lux(ms) {
+    var o = {}; FMT.formatToParts(new Date(ms)).forEach(function (x) { o[x.type] = x.value; });
+    return { an: +o.year, mois: +o.month - 1, jour: +o.day, h: +o.hour % 24, m: +o.minute, sem: JSEM[o.weekday] };
+  }
   var demarrage = Date.now();
   function majHeure() {
-    var d = new Date();
-    $("#heure").innerHTML = JOURS[d.getDay()] + " " + d.getDate() + " " + MOIS[d.getMonth()] + "<b>" + deux(d.getHours()) + ":" + deux(d.getMinutes()) + "</b>";
-    $("#mois").textContent = MOIS[d.getMonth()] + " " + d.getFullYear();
-    if (d.getHours() === 4 && Date.now() - demarrage > 3600000) location.reload();
+    var d = lux(maintenant());
+    $("#heure").innerHTML = JOURS[d.sem] + " " + d.jour + " " + MOIS[d.mois] + "<b>" + deux(d.h) + ":" + deux(d.m) + "</b>";
+    $("#mois").textContent = MOIS[d.mois] + " " + d.an;
+    if (d.h === 4 && Date.now() - demarrage > 3600000) location.reload();
   }
 
   // ------------------------------------------------------------ taille : la scène 1920 x 1080 remplit l'écran
@@ -179,8 +211,8 @@
     business: { facture_mois: 0, encaisse_mois: 0, clients_actifs: 1, devis_attente: 1, demandes_site_7j: 1 } };
 
   // ------------------------------------------------------------ alertes : demande, paiement, devis signé, palier
-  function jourCourt(iso) { var d = new Date(iso); return d.getDate() + " " + MOIS[d.getMonth()]; }
-  function heureDe(iso) { var d = new Date(iso); return deux(d.getHours()) + "h" + deux(d.getMinutes()); }
+  function jourCourt(iso) { var d = lux(new Date(iso).getTime()); return d.jour + " " + MOIS[d.mois]; }
+  function heureDe(iso) { var d = lux(new Date(iso).getTime()); return deux(d.h) + "h" + deux(d.m); }
   var file = [], enCours = false;
   function alerter(sur, titre, texte, couleur) {
     file.push([sur, titre, texte, couleur]);
@@ -257,12 +289,18 @@
     })(t0);
   }
   window.__ecran.alerter = alerter;   // contrôle des captures
+  window.__ecran.recaler = function () { verifierVersion(); };
 
   // ------------------------------------------------------------ nouvelle version publiée : l'écran se recharge seul
   // version.txt change à chaque publication ; vérifié toutes les 5 min (GitHub Pages garde ~10 min en cache).
   var version = null;
   function verifierVersion() {
-    fetch("version.txt?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : null; }).then(function (v) {
+    var t0 = Date.now();
+    fetch("version.txt?t=" + t0, { cache: "no-store" }).then(function (r) {
+      var srv = Date.parse(r.headers.get("Date") || "");
+      if (srv) { decalage = srv + 500 - (t0 + Date.now()) / 2; majHeure(); }
+      return r.ok ? r.text() : null;
+    }).then(function (v) {
       if (!v) return; v = v.trim();
       if (version === null) version = v; else if (v !== version && !enCours) location.reload();
     }).catch(function () {});

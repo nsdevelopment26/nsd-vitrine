@@ -5,7 +5,7 @@
 @font-face { font-family: "Instrument"; src: url("polices/InstrumentSerif-Italic.ttf"); font-style: italic; }
 :root { --creme: #FFF4E4; --encre: #151515; --corail: #FF4F1F; --jaune: #FFC531; --rose: #FF7EB9; --menthe: #9EE6C8;
   --lilas: #CDB8FF; --peche: #FFB18A; --saphir: #0A1838; --saphir2: #13285A; --or: #D9B36A; }
-html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; cursor: none; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; cursor: none; touch-action: none; user-select: none; -webkit-user-select: none; }
 body { background: var(--creme); color: var(--encre); transition: background-color 1.2s ease, color 1.2s ease; }
 canvas { position: absolute; left: 0; top: 0; transition: opacity 1.2s ease; }
 #scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0;
