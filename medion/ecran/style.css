@@ -53,6 +53,29 @@ canvas { position: absolute; left: 0; top: 0; transition: opacity 1.2s ease; }
 .tuile b { display: block; font: 800 88px/1 "Bricolage"; letter-spacing: -.045em; margin-top: 14px; font-variant-numeric: tabular-nums; }
 .tuile small { display: block; font: italic 400 30px/1.1 "Instrument", serif; margin-top: 8px; }
 
+/* meilleurs reels : deux cartes, miniature verticale + accroche */
+.reels { position: absolute; left: 160px; right: 160px; top: 395px; display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+.reel { display: flex; gap: 30px; border: 4px solid var(--encre); border-radius: 30px; padding: 22px; background: #fff; box-shadow: 9px 10px 0 var(--encre); }
+.reel:nth-child(2) { background: var(--lilas); }
+.vignette { flex: none; width: 190px; height: 338px; border: 4px solid var(--encre); border-radius: 18px; background: var(--jaune) center / cover no-repeat; }
+.reel:nth-child(2) .vignette { background-color: var(--rose); }
+.reel .texte { display: flex; flex-direction: column; min-width: 0; }
+.reel span { font: 700 22px/1 "Bricolage"; letter-spacing: .06em; text-transform: uppercase; opacity: .6; }
+.reel p { font: italic 400 40px/1.08 "Instrument", serif; margin: 18px 0 auto; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.reel b { font: 800 76px/1 "Bricolage"; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.reel small { font: 700 22px/1.2 "Bricolage"; opacity: .65; margin-top: 8px; }
+
+/* alerte plein écran (nouvelle demande, paiement, devis signé, palier d'abonnés) + confettis */
+#confettis { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+#alerte { position: fixed; inset: 0; z-index: 3; display: grid; place-items: center; background: rgba(21,21,21,.55); opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+#alerte.ouverte { opacity: 1; }
+.carte-alerte { min-width: 50vw; max-width: 80vw; text-align: center; font-family: "Bricolage", sans-serif; background: var(--jaune); color: var(--encre);
+  border: .35vw solid var(--encre); border-radius: 2.4vw; padding: 3.2vw 4vw; box-shadow: .8vw .9vw 0 var(--encre); transform: scale(.85); transition: transform .6s cubic-bezier(.2,1.4,.3,1); }
+#alerte.ouverte .carte-alerte { transform: none; }
+.carte-alerte .sur { font: 700 1.5vw/1 "Bricolage"; letter-spacing: .14em; text-transform: uppercase; }
+.carte-alerte h2 { font: 800 6.4vw/.95 "Bricolage"; letter-spacing: -.045em; margin: 1.2vw 0 1vw; }
+.carte-alerte p { font: italic 400 2.6vw/1.15 "Instrument", serif; margin: 0; }
+
 /* bandeau du bas : météo, heure, points de rotation */
 #bas { position: absolute; left: 160px; right: 160px; bottom: 54px; display: flex; align-items: center; justify-content: space-between;
   font: 700 26px/1 "Bricolage"; letter-spacing: .03em; }

@@ -3,6 +3,8 @@
    Instagram ANORA (même style que NSD), le business du mois. En bas, fixe : météo de Luxembourg et heure.
    Chiffres : fonction Pilotage « ecran-vitrine » toutes les 5 min (que des totaux), protégée par le code de l'écran,
    tapé une fois par Nelson et gardé dans le navigateur. Derniers chiffres gardés aussi : sans réseau, l'écran les montre.
+   Alertes (lues chaque minute) : nouvelle demande client, paiement reçu, devis signé, palier de 100 abonnés NSD ou ANORA :
+   carte plein écran, petit carillon et confettis. Tableau « meilleur reel de la semaine » pour NSD et ANORA.
    Pensé pour un petit Pentium : 30 images/s au plus, rechargement à 4 h. */
 (function () {
   "use strict";
@@ -45,7 +47,7 @@
       if (r.status === 401) { localStorage.removeItem("ecran-cle"); demanderCode("Code refusé, réessaie."); throw 0; }
       return r.json();
     }).then(function (d) {
-      donnees = d; localStorage.setItem("ecran-donnees", JSON.stringify(d)); afficher();
+      donnees = d; localStorage.setItem("ecran-donnees", JSON.stringify(d)); afficher(); traiterEvenements(d.evenements);
     }).catch(function () { afficher(); });
   }
   // compteur qui monte jusqu'à la valeur
@@ -81,6 +83,15 @@
     var b = $("#barres-nsd"), pj = (donnees.nsd && donnees.nsd.par_jour) || [];
     var max = Math.max.apply(null, pj.map(function (x) { return x.vues || 0; }).concat([1]));
     b.innerHTML = pj.map(function (x) { return '<i style="height:' + Math.max(8, (x.vues || 0) / max * 100) + '%"></i>'; }).join("");
+    ["nsd", "anora"].forEach(function (k) {
+      var r = donnees[k] && donnees[k].meilleur_reel, el = document.querySelector('[data-reel="' + k + '"]');
+      if (!el) return;
+      el.querySelector(".vignette").style.backgroundImage = r && r.miniature ? 'url("' + r.miniature + '")' : "none";
+      el.querySelector("p").textContent = r ? (r.legende || "(sans légende)") : "Pas encore de reel cette semaine";
+      el.querySelector("b").textContent = r ? nb.format(r.vues || 0) + " vues" : "";
+      el.querySelector("small").textContent = r ? nb.format(r.partages || 0) + " partages · publié le " + jourCourt(r.publie_le) : "";
+    });
+    surveillerPaliers();
     var age = Math.round((Date.now() - new Date(donnees.date)) / 60000);
     $("#maj").textContent = DEMO ? "exemple" : age < 2 ? "chiffres à jour" : "chiffres d'il y a " + (age < 120 ? age + " min" : Math.round(age / 60) + " h");
   }
@@ -162,13 +173,94 @@
   // ------------------------------------------------------------ exemple (?demo) : vrais chiffres relevés le 20/12/2026 (gains inconnus : ·)
   var EXEMPLE = { date: new Date().toISOString(),
     nsd: { abonnes: 4183, gagnes_7j: null, vues_7j: 652, objectif: { cible: 10000, echeance: "2027-01-31" },
+           meilleur_reel: { legende: "Comment la lumière transporte-t-elle vos informations dans d…", miniature: null, vues: 89, partages: 0, publie_le: "2026-12-20T07:00:32Z" },
            par_jour: [{ vues: 25 }, { vues: 11 }, { vues: 14 }, { vues: 8 }, { vues: 254 }, { vues: 152 }, { vues: 241 }] },
     anora: { abonnes: 17065, gagnes_7j: null, objectif: { cible: 25000, echeance: "2027-01-31" } },
     business: { facture_mois: 0, encaisse_mois: 0, clients_actifs: 1, devis_attente: 1, demandes_site_7j: 1 } };
 
+  // ------------------------------------------------------------ alertes : demande, paiement, devis signé, palier
+  function jourCourt(iso) { var d = new Date(iso); return d.getDate() + " " + MOIS[d.getMonth()]; }
+  function heureDe(iso) { var d = new Date(iso); return deux(d.getHours()) + "h" + deux(d.getMinutes()); }
+  var file = [], enCours = false;
+  function alerter(sur, titre, texte, couleur) {
+    file.push([sur, titre, texte, couleur]);
+    if (!enCours) suivante();
+  }
+  function suivante() {
+    var a = file.shift(); if (!a) { enCours = false; return; }
+    enCours = true;
+    var el = $("#alerte"), c = el.querySelector(".carte-alerte");
+    el.querySelector(".sur").textContent = a[0]; el.querySelector("h2").textContent = a[1]; el.querySelector("p").textContent = a[2];
+    c.style.background = a[3] || "";
+    el.classList.add("ouverte"); carillon(); confettis();
+    setTimeout(function () { el.classList.remove("ouverte"); setTimeout(suivante, 900); }, 18000);
+  }
+  // ce que l'écran a déjà vu (gardé dans le navigateur) : la première fois, on retient sans alerter
+  var vu = {}; try { vu = JSON.parse(localStorage.getItem("ecran-vu") || "{}"); } catch (x) {}
+  function retenir() { localStorage.setItem("ecran-vu", JSON.stringify(vu)); }
+  var SOURCES = { formulaire: "par le formulaire du site", chat: "par le chatbot du site" };
+  function traiterEvenements(ev) {
+    if (!ev) return;
+    var d = ev.demande, p = ev.paiement;
+    if (d && vu.demande !== undefined && d.id !== vu.demande)
+      alerter("Nouvelle demande client", "Nouvelle demande !", (d.type && d.type !== "Autre" ? d.type + " · " : "") + (SOURCES[d.source] || "par le site") + " · " + heureDe(d.cree_le), "#FFC531");
+    if (p && vu.paiement !== undefined && p.id !== vu.paiement)
+      alerter("Paiement reçu", euro.format(Number(p.montant || 0)), "encaissé le " + jourCourt(p.date), "#9EE6C8");
+    if (vu.devis !== undefined && ev.devis_signes > vu.devis)
+      alerter("Devis signé", "Devis signé !", "un client de plus pour NS Development", "#FF7EB9");
+    vu.demande = d ? d.id : null; vu.paiement = p ? p.id : null; vu.devis = ev.devis_signes; retenir();
+  }
+  function surveillerPaliers() {
+    [["nsd", "@nsdevelopment.lu", "#FFB18A"], ["anora", "@anora.lu", "#CDB8FF"]].forEach(function (k) {
+      var c = donnees[k[0]]; if (!c || c.abonnes == null) return;
+      var palier = Math.floor(c.abonnes / 100) * 100, cle = "palier_" + k[0];
+      if (vu[cle] !== undefined && palier > vu[cle]) alerter("Instagram " + k[1], nb.format(palier) + " abonnés !", "nouveau palier franchi", k[2]);
+      if (vu[cle] === undefined || palier > vu[cle]) { vu[cle] = palier; retenir(); }
+    });
+  }
+  function lireEvenements() {
+    var cle = localStorage.getItem("ecran-cle"); if (!cle || DEMO) return;
+    fetch(API + "?evenements=1&cle=" + encodeURIComponent(cle), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) traiterEvenements(d.evenements); }).catch(function () {});
+  }
+
+  // petit carillon (Chrome du Medion lancé avec la lecture automatique autorisée)
+  var audio = null;
+  function carillon() {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+        var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * 0.13;
+        o.type = "triangle"; o.frequency.value = f; o.connect(g); g.connect(audio.destination);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.18, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+        o.start(t); o.stop(t + 1);
+      });
+    } catch (x) {}
+  }
+  // confettis aux couleurs NSD, 4 s, 140 morceaux
+  function confettis() {
+    var cv = $("#confettis"), cx = cv.getContext("2d"), w = cv.width = innerWidth, h = cv.height = innerHeight;
+    var COUL = ["#FFC531", "#FF4F1F", "#FF7EB9", "#9EE6C8", "#CDB8FF", "#FFB18A"], P = [];
+    for (var i = 0; i < 140; i++) P.push({ x: w / 2 + (Math.random() - .5) * w * .3, y: h * .55, vx: (Math.random() - .5) * w * .018,
+      vy: -(Math.random() * h * .028 + h * .01), r: Math.random() * 6.28, vr: (Math.random() - .5) * .4, t: 6 + Math.random() * 8, c: COUL[i % 6] });
+    var t0 = performance.now();
+    (function pas(t) {
+      var age = (t - t0) / 1000; cx.clearRect(0, 0, w, h);
+      if (age > 4.5) return;
+      P.forEach(function (p) {
+        p.vy += h * .0009; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.globalAlpha = Math.max(0, 1 - Math.max(0, age - 3.5));
+        cx.fillStyle = p.c; cx.strokeStyle = "#151515"; cx.lineWidth = 2;
+        cx.fillRect(-p.t / 2, -p.t / 4, p.t, p.t / 2); cx.strokeRect(-p.t / 2, -p.t / 4, p.t, p.t / 2); cx.restore();
+      });
+      requestAnimationFrame(pas);
+    })(t0);
+  }
+  window.__ecran.alerter = alerter;   // contrôle des captures
+
   // ------------------------------------------------------------ départ
   taille(); majHeure(); meteo(); garderAllume();
-  setInterval(majHeure, 10000); setInterval(meteo, 15 * 60000); setInterval(charger, 5 * 60000);
+  setInterval(majHeure, 10000); setInterval(meteo, 15 * 60000); setInterval(charger, 5 * 60000); setInterval(lireEvenements, 60000);
   charger(); montrer(0);
   var debut = null, dernier = null;
   function boucle(ms) {

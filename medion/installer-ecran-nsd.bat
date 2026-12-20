@@ -52,7 +52,7 @@ reg add "HKLM\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" /v ActiveHoursEnd /t
 
 echo   4/5  Lancement automatique au demarrage
 if not exist "C:\NSD" mkdir "C:\NSD"
-set "ARGS=--kiosk --user-data-dir=C:\NSD\chrome-ecran --no-first-run --noerrdialogs --disable-session-crashed-bubble --disable-infobars --disable-translate --disable-features=Translate --overscroll-history-navigation=0 --disable-pinch %URL%"
+set "ARGS=--kiosk --user-data-dir=C:\NSD\chrome-ecran --no-first-run --noerrdialogs --disable-session-crashed-bubble --disable-infobars --disable-translate --disable-features=Translate --overscroll-history-navigation=0 --disable-pinch --autoplay-policy=no-user-gesture-required %URL%"
 set "DEMARRAGE=%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup"
 powershell -NoProfile -Command "$s=(New-Object -ComObject WScript.Shell).CreateShortcut('%DEMARRAGE%\Ecran NSD.lnk'); $s.TargetPath='%CHROME%'; $s.Arguments='%ARGS%'; $s.Save()"
 
