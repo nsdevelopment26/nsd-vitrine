@@ -258,9 +258,19 @@
   }
   window.__ecran.alerter = alerter;   // contrôle des captures
 
+  // ------------------------------------------------------------ nouvelle version publiée : l'écran se recharge seul
+  // version.txt change à chaque publication ; vérifié toutes les 5 min (GitHub Pages garde ~10 min en cache).
+  var version = null;
+  function verifierVersion() {
+    fetch("version.txt?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : null; }).then(function (v) {
+      if (!v) return; v = v.trim();
+      if (version === null) version = v; else if (v !== version && !enCours) location.reload();
+    }).catch(function () {});
+  }
+
   // ------------------------------------------------------------ départ
   taille(); majHeure(); meteo(); garderAllume();
-  setInterval(majHeure, 10000); setInterval(meteo, 15 * 60000); setInterval(charger, 5 * 60000); setInterval(lireEvenements, 60000);
+  setInterval(majHeure, 10000); setInterval(meteo, 15 * 60000); setInterval(charger, 5 * 60000); setInterval(lireEvenements, 60000); setInterval(verifierVersion, 5 * 60000); verifierVersion();
   charger(); montrer(0);
   var debut = null, dernier = null;
   function boucle(ms) {
