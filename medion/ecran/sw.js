@@ -1,5 +1,5 @@
 /* Copie hors ligne de l'Écran NSD : réseau d'abord (pour prendre les mises à jour), copie gardée si le Wi-Fi manque. */
-var CACHE = "ecran-nsd-v1";
+var CACHE = "ecran-nsd-v2";
 var FICHIERS = ["./", "index.html", "main.js", "peinture.js", "style.css", "logo-creme.svg", "logo-noir.svg", "icone.png",
   "polices/BricolageGrotesque-700.ttf", "polices/BricolageGrotesque-800.ttf", "polices/InstrumentSerif-Italic.ttf"];
 self.addEventListener("install", function (e) {

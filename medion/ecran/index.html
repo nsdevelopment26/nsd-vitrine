@@ -6,17 +6,57 @@
 <meta name="robots" content="noindex">
 <title>Écran NSD</title>
 <link rel="icon" href="icone.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
-<body class="creme">
+<body>
 <canvas id="peinture"></canvas>
 <div id="scene">
-  <img class="logo logo-noir" src="logo-noir.svg" alt="NS Development">
-  <img class="logo logo-creme" src="logo-creme.svg" alt="NS Development">
-  <h1>From unseen<em>to chosen.</em></h1>
-  <div id="heure"></div>
+  <section class="tableau marque actif" data-duree="20">
+    <img class="logo" src="logo-noir.svg" alt="NS Development">
+    <h1>From unseen<em>to chosen.</em></h1>
+  </section>
+
+  <section class="tableau nsd-t" data-duree="16">
+    <div class="etiquette"><b></b>Instagram · @nsdevelopment.lu</div>
+    <div class="chiffre"><span data-v="nsd.abonnes">·</span><small>abonnés, en direct</small></div>
+    <div class="cotes">
+      <div class="cote"><span>Gagnés cette semaine</span><b data-v="nsd.gagnes_7j" data-signe>·</b></div>
+      <div class="cote"><span>Vues sur 7 jours</span><b data-v="nsd.vues_7j">·</b><div class="barres" id="barres-nsd"></div></div>
+    </div>
+    <div class="jauge" data-jauge="nsd"><div class="piste"><div class="rempli"></div></div><p><span></span><span></span></p></div>
+  </section>
+
+  <section class="tableau anora-t" data-duree="16">
+    <div class="etiquette"><b></b>Instagram · @anora.lu</div>
+    <div class="marque-anora">ANORA</div>
+    <div class="chiffre"><span data-v="anora.abonnes">·</span><small>abonnés, en direct</small></div>
+    <div class="cotes">
+      <div class="cote"><span>Gagnés cette semaine</span><b data-v="anora.gagnes_7j" data-signe>·</b></div>
+    </div>
+    <div class="jauge" data-jauge="anora"><div class="piste"><div class="rempli"></div></div><p><span></span><span></span></p></div>
+  </section>
+
+  <section class="tableau business-t" data-duree="16">
+    <div class="etiquette"><b></b>NS Development · <span id="mois"></span></div>
+    <div class="tuiles">
+      <div class="tuile"><span>Facturé ce mois</span><b data-v="business.facture_mois" data-euro>·</b><small>TTC</small></div>
+      <div class="tuile"><span>Encaissé ce mois</span><b data-v="business.encaisse_mois" data-euro>·</b><small>paiements reçus</small></div>
+      <div class="tuile"><span>Clients actifs</span><b data-v="business.clients_actifs">·</b><small>sous contrat</small></div>
+      <div class="tuile"><span>Devis en attente</span><b data-v="business.devis_attente">·</b><small>réponse attendue</small></div>
+      <div class="tuile"><span>Demandes du site</span><b data-v="business.demandes_site_7j">·</b><small>sur 7 jours</small></div>
+    </div>
+  </section>
+
+  <div id="bas">
+    <div id="meteo"></div>
+    <div id="points"></div>
+    <div id="heure"></div>
+  </div>
+  <div id="maj"></div>
 </div>
+<div id="code"><form><p>Code de l'écran</p><input autocomplete="off" spellcheck="false"><button>OK</button>
+  <small>Une seule fois. Tom te l'a donné.</small></form></div>
 <script src="peinture.js"></script>
-<script src="main.js"></script>
+<script src="main.js?v=3"></script>
 </body>
 </html>

@@ -1,15 +1,75 @@
-/* Écran NSD pour la TV : tout est posé sur une scène de 1920 x 1080, mise à l'échelle par main.js. */
+/* Écran NSD du Medion (20/12/2026) : scène de 1920 x 1080 mise à l'échelle par main.js.
+   Quatre tableaux en rotation : la marque, Instagram NSD, Instagram ANORA, le business. Bandeau du bas fixe : météo et heure. */
 @font-face { font-family: "Bricolage"; src: url("polices/BricolageGrotesque-800.ttf"); font-weight: 800; }
 @font-face { font-family: "Bricolage"; src: url("polices/BricolageGrotesque-700.ttf"); font-weight: 700; }
 @font-face { font-family: "Instrument"; src: url("polices/InstrumentSerif-Italic.ttf"); font-style: italic; }
+:root { --creme: #FFF4E4; --encre: #151515; --corail: #FF4F1F; --jaune: #FFC531; --rose: #FF7EB9; --menthe: #9EE6C8;
+  --lilas: #CDB8FF; --peche: #FFB18A; --saphir: #0A1838; --saphir2: #13285A; --or: #D9B36A; }
 html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; cursor: none; }
-body.creme { background: #FFF4E4; color: #151515; }
-body.nuit { background: #151515; color: #FFF4E4; }
-canvas { position: absolute; left: 0; top: 0; }
-#scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; -webkit-transform-origin: 0 0; transform-origin: 0 0; }
-.logo { position: absolute; left: 770px; top: 410px; width: 380px; }
-body.creme .logo-creme, body.nuit .logo-noir { display: none; }
-h1 { position: absolute; left: 0; right: 0; top: 702px; margin: 0; text-align: center;
+body { background: var(--creme); color: var(--encre); transition: background-color 1.2s ease, color 1.2s ease; }
+canvas { position: absolute; left: 0; top: 0; transition: opacity 1.2s ease; }
+#scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0;
+  font-family: "Bricolage", sans-serif; }
+
+/* ---- tableaux : un seul visible, fondu et léger glissement */
+.tableau { position: absolute; inset: 0; opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s ease; pointer-events: none; }
+.tableau.actif { opacity: 1; transform: none; }
+.tableau .etiquette { position: absolute; left: 160px; top: 330px; font: 700 26px/1 "Bricolage"; letter-spacing: .14em; text-transform: uppercase; }
+.tableau .etiquette b { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--corail); margin-right: 14px;
+  border: 3px solid var(--encre); vertical-align: 1px; animation: pouls 2s ease-in-out infinite; }
+@keyframes pouls { 50% { transform: scale(1.35); } }
+
+/* marque */
+.logo { position: absolute; left: 770px; top: 380px; width: 380px; }
+.marque h1 { position: absolute; left: 0; right: 0; top: 672px; margin: 0; text-align: center;
   font: 800 78px/.95 "Bricolage", sans-serif; letter-spacing: -.05em; }
-h1 em { display: block; font: italic 400 1.15em/.9 "Instrument", serif; letter-spacing: -.015em; }
-#heure { position: absolute; right: 110px; bottom: 70px; font: 700 24px/1 "Bricolage", sans-serif; letter-spacing: .04em; opacity: .55; }
+.marque h1 em { display: block; font: italic 400 1.15em/.9 "Instrument", serif; letter-spacing: -.015em; }
+
+/* grand compteur (NSD, ANORA) */
+.chiffre { position: absolute; left: 150px; top: 380px; font: 800 300px/1 "Bricolage"; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+.chiffre small { display: block; font: italic 400 64px/1 "Instrument", serif; letter-spacing: 0; margin: 6px 0 0 12px; }
+.cotes { position: absolute; right: 160px; top: 400px; width: 520px; display: grid; gap: 26px; }
+.cote { border: 4px solid var(--encre); border-radius: 26px; padding: 22px 28px; background: #fff; box-shadow: 8px 9px 0 var(--encre); }
+.cote span { display: block; font: 700 22px/1.1 "Bricolage"; letter-spacing: .06em; text-transform: uppercase; opacity: .6; }
+.cote b { display: block; font: 800 66px/1.05 "Bricolage"; letter-spacing: -.03em; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.cote b.plus { color: #0E8F5B; } .cote b.moins { color: var(--corail); }
+.jauge { position: absolute; left: 160px; right: 160px; top: 830px; }
+.jauge .piste { height: 34px; border: 4px solid var(--encre); border-radius: 99px; background: #fff; overflow: hidden; }
+.jauge .rempli { height: 100%; width: 0; background: var(--corail); border-right: 4px solid var(--encre); transition: width 1.6s cubic-bezier(.2,.8,.2,1); }
+.jauge p { display: flex; justify-content: space-between; margin: 14px 4px 0; font: 700 25px/1.2 "Bricolage"; opacity: .75; }
+.barres { display: flex; align-items: flex-end; gap: 8px; height: 70px; margin-top: 10px; }
+.barres i { flex: 1; background: var(--jaune); border: 3px solid var(--encre); border-radius: 8px 8px 3px 3px; min-height: 6px; }
+
+/* ANORA : même style que NSD (demande de Nelson, 20/12/2026), seul le nom ANORA en italique à droite */
+.anora-t .marque-anora { position: absolute; right: 160px; top: 300px; font: italic 400 150px/1 "Instrument", serif; letter-spacing: .02em; }
+.anora-t .cotes { top: 470px; }
+
+/* business : tuiles */
+.tuiles { position: absolute; left: 160px; right: 160px; top: 410px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; }
+.tuile { border: 4px solid var(--encre); border-radius: 30px; padding: 30px 34px 34px; background: #fff; box-shadow: 9px 10px 0 var(--encre); }
+.tuile:nth-child(1) { background: var(--jaune); } .tuile:nth-child(2) { background: var(--menthe); }
+.tuile:nth-child(3) { background: var(--lilas); } .tuile:nth-child(4) { background: var(--peche); } .tuile:nth-child(5) { background: var(--rose); }
+.tuile:nth-child(1), .tuile:nth-child(2) { grid-column: span 1; }
+.tuile span { display: block; font: 700 24px/1.1 "Bricolage"; letter-spacing: .06em; text-transform: uppercase; }
+.tuile b { display: block; font: 800 88px/1 "Bricolage"; letter-spacing: -.045em; margin-top: 14px; font-variant-numeric: tabular-nums; }
+.tuile small { display: block; font: italic 400 30px/1.1 "Instrument", serif; margin-top: 8px; }
+
+/* bandeau du bas : météo, heure, points de rotation */
+#bas { position: absolute; left: 160px; right: 160px; bottom: 54px; display: flex; align-items: center; justify-content: space-between;
+  font: 700 26px/1 "Bricolage"; letter-spacing: .03em; }
+#meteo { display: flex; align-items: center; gap: 14px; }
+#meteo svg { width: 46px; height: 46px; }
+#points { display: flex; gap: 12px; }
+#points i { width: 14px; height: 14px; border-radius: 50%; border: 3px solid currentColor; opacity: .45; transition: all .4s; }
+#points i.actif { background: currentColor; opacity: 1; width: 40px; border-radius: 99px; }
+#heure { text-align: right; } #heure b { font: 800 44px/1 "Bricolage"; letter-spacing: -.02em; margin-left: 16px; }
+#maj { position: absolute; right: 160px; bottom: 18px; font: 700 16px/1 "Bricolage"; opacity: .4; }
+
+/* code de l'écran (une seule fois) */
+#code { position: fixed; inset: 0; display: none; place-items: center; background: var(--creme); z-index: 5; cursor: auto; }
+#code.ouvert { display: grid; }
+#code form { text-align: center; font-family: "Bricolage", sans-serif; }
+#code p { font: 800 40px/1.1 "Bricolage"; margin: 0 0 24px; }
+#code input { font: 800 34px/1 "Bricolage"; padding: 16px 24px; border: 4px solid var(--encre); border-radius: 18px; width: 360px; text-align: center; }
+#code button { font: 800 30px/1 "Bricolage"; padding: 18px 30px; margin-left: 12px; border: 0; border-radius: 99px; background: var(--encre); color: var(--creme); }
+#code small { display: block; margin-top: 18px; font: 700 20px/1.3 "Bricolage"; opacity: .6; }
