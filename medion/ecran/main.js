@@ -73,7 +73,7 @@
       if (!c || !c.objectif || c.abonnes == null) return;
       var cible = c.objectif.cible, ech = new Date(c.objectif.echeance + "T23:59:00");
       var jours = Math.max(1, Math.ceil((ech - Date.now()) / 864e5)), manque = Math.max(0, cible - c.abonnes);
-      j.querySelector(".rempli").style.width = Math.min(100, c.abonnes / cible * 100).toFixed(1) + "%";
+      j.querySelector(".rempli").style.transform = "scaleX(" + Math.min(1, c.abonnes / cible).toFixed(3) + ")";
       var p = j.querySelectorAll("p span");
       p[0].textContent = "Objectif " + nb.format(cible) + " au " + ech.getDate() + " " + MOIS[ech.getMonth()];
       p[1].textContent = manque ? "encore " + nb.format(manque) + " · " + nb.format(Math.ceil(manque / jours)) + " par jour" : "objectif atteint";

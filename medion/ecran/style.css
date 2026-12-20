@@ -16,8 +16,7 @@ canvas { position: absolute; left: 0; top: 0; transition: opacity 1.2s ease; }
 .tableau.actif { opacity: 1; transform: none; }
 .tableau .etiquette { position: absolute; left: 160px; top: 330px; font: 700 26px/1 "Bricolage"; letter-spacing: .14em; text-transform: uppercase; }
 .tableau .etiquette b { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--corail); margin-right: 14px;
-  border: 3px solid var(--encre); vertical-align: 1px; animation: pouls 2s ease-in-out infinite; }
-@keyframes pouls { 50% { transform: scale(1.35); } }
+  border: 3px solid var(--encre); vertical-align: 1px; }
 
 /* marque */
 .logo { position: absolute; left: 770px; top: 380px; width: 380px; }
@@ -35,7 +34,7 @@ canvas { position: absolute; left: 0; top: 0; transition: opacity 1.2s ease; }
 .cote b.plus { color: #0E8F5B; } .cote b.moins { color: var(--corail); }
 .jauge { position: absolute; left: 160px; right: 160px; top: 830px; }
 .jauge .piste { height: 34px; border: 4px solid var(--encre); border-radius: 99px; background: #fff; overflow: hidden; }
-.jauge .rempli { height: 100%; width: 0; background: var(--corail); border-right: 4px solid var(--encre); transition: width 1.6s cubic-bezier(.2,.8,.2,1); }
+.jauge .rempli { height: 100%; width: 100%; background: var(--corail); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.6s cubic-bezier(.2,.8,.2,1); }
 .jauge p { display: flex; justify-content: space-between; margin: 14px 4px 0; font: 700 25px/1.2 "Bricolage"; opacity: .75; }
 .barres { display: flex; align-items: flex-end; gap: 8px; height: 70px; margin-top: 10px; }
 .barres i { flex: 1; background: var(--jaune); border: 3px solid var(--encre); border-radius: 8px 8px 3px 3px; min-height: 6px; }
@@ -60,8 +59,8 @@ canvas { position: absolute; left: 0; top: 0; transition: opacity 1.2s ease; }
 #meteo { display: flex; align-items: center; gap: 14px; }
 #meteo svg { width: 46px; height: 46px; }
 #points { display: flex; gap: 12px; }
-#points i { width: 14px; height: 14px; border-radius: 50%; border: 3px solid currentColor; opacity: .45; transition: all .4s; }
-#points i.actif { background: currentColor; opacity: 1; width: 40px; border-radius: 99px; }
+#points i { width: 14px; height: 14px; border-radius: 50%; border: 3px solid currentColor; opacity: .45; transition: opacity .4s, background-color .4s, transform .4s; }
+#points i.actif { background: currentColor; opacity: 1; transform: scale(1.3); }
 #heure { text-align: right; } #heure b { font: 800 44px/1 "Bricolage"; letter-spacing: -.02em; margin-left: 16px; }
 #maj { position: absolute; right: 160px; bottom: 18px; font: 700 16px/1 "Bricolage"; opacity: .4; }
 
