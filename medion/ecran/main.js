@@ -3,7 +3,8 @@
    Instagram ANORA (même style que NSD), le business du mois. En bas, fixe : météo de Luxembourg et heure.
    Chiffres : fonction Pilotage « ecran-vitrine » toutes les 5 min (que des totaux), protégée par le code de l'écran,
    tapé une fois par Nelson et gardé dans le navigateur. Derniers chiffres gardés aussi : sans réseau, l'écran les montre.
-   On change de page en glissant du doigt (ou flèches du clavier), la rotation reprend 60 s après.
+   Pas de défilement automatique : la première page reste. On change de page en glissant du doigt (ou flèches),
+   retour à la première page une minute après le dernier glissement.
    Alertes (lues chaque minute) : nouvelle demande client, paiement reçu, devis signé, palier de 100 abonnés NSD ou ANORA :
    carte plein écran, petit carillon et confettis. Tableau « meilleur reel de la semaine » pour NSD et ANORA.
    Pensé pour un petit Pentium : 30 images/s au plus, rechargement à 4 h. */
@@ -61,8 +62,43 @@
       if (p < 1) requestAnimationFrame(pas);
     })(t0);
   }
+  // ---- gains de la semaine, tous réseaux : l'écran garde chaque jour son premier relevé (15 jours) et compare à J-7,
+  // ou au plus ancien relevé tant qu'il n'a pas une semaine d'historique (« depuis le … »).
+  var NOMS = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", x: "X" };
+  function historique() {
+    var h = {}; try { h = JSON.parse(localStorage.getItem("ecran-histo") || "{}"); } catch (x) {}
+    var d = lux(maintenant()), jour = d.an + "-" + deux(d.mois + 1) + "-" + deux(d.jour);
+    var n = donnees.nsd || {}, a = donnees.anora || {};
+    if (!h[jour] && !DEMO) {
+      h[jour] = { nsd: n.total, anora: a.total, tg: a.telegram };
+      Object.keys(h).sort().slice(0, -15).forEach(function (k) { delete h[k]; });
+      localStorage.setItem("ecran-histo", JSON.stringify(h));
+    }
+    var il7 = lux(maintenant() - 7 * 864e5), j7 = il7.an + "-" + deux(il7.mois + 1) + "-" + deux(il7.jour);
+    var cles = Object.keys(h).filter(function (k) { return k >= j7 && k < jour; }).sort(), ref = cles.length ? h[cles[0]] : null;
+    var depuis = ref && cles[0] > j7 ? "depuis le " + Number(cles[0].slice(8)) + " " + MOIS[Number(cles[0].slice(5, 7)) - 1] : "";
+    function ecart(v, r) { return v != null && r != null ? v - r : null; }
+    n.gagnes_total = ref ? ecart(n.total, ref.nsd) : null;
+    a.gagnes_total = ref ? ecart(a.total, ref.anora) : null;
+    var tg = ref ? ecart(a.telegram, ref.tg) : null;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-depuis]"), function (el) {
+      el.textContent = ref ? depuis : "le calcul démarre aujourd'hui";
+    });
+    $("#tg-nouveaux").textContent = a.telegram == null ? "" : tg == null ? "membres du canal" :
+      (tg > 0 ? "+" + nb.format(tg) + " nouveaux membres" : tg < 0 ? nb.format(tg) + " membres" : "aucun nouveau membre") + (depuis ? " " + depuis : " cette semaine");
+  }
+  function afficherReseaux() {
+    ["nsd", "anora"].forEach(function (k) {
+      var r = donnees[k] && donnees[k].reseaux, el = document.querySelector('[data-reseaux="' + k + '"]');
+      if (!el) return;
+      el.innerHTML = r ? Object.keys(r).map(function (n) {
+        return '<span class="reseau ' + n + '">' + NOMS[n] + "<b>" + (r[n] == null ? "·" : nb.format(r[n])) + "</b></span>";
+      }).join("") : "";
+    });
+  }
   function afficher() {
     if (!donnees) return;
+    historique(); afficherReseaux();
     Array.prototype.forEach.call(document.querySelectorAll("[data-v]"), function (el) {
       var v = lire(el.getAttribute("data-v"));
       if (v == null) { el.textContent = "·"; return; }
@@ -78,7 +114,7 @@
       var jours = Math.max(1, Math.ceil((ech - maintenant()) / 864e5)), manque = Math.max(0, cible - c.abonnes);
       j.querySelector(".rempli").style.transform = "scaleX(" + Math.min(1, c.abonnes / cible).toFixed(3) + ")";
       var p = j.querySelectorAll("p span");
-      p[0].textContent = "Objectif " + nb.format(cible) + " au " + ech.getDate() + " " + MOIS[ech.getMonth()];
+      p[0].textContent = "Objectif Instagram " + nb.format(cible) + " au " + ech.getDate() + " " + MOIS[ech.getMonth()];
       p[1].textContent = manque ? "encore " + nb.format(manque) + " · " + nb.format(Math.ceil(manque / jours)) + " par jour" : "objectif atteint";
     });
     var b = $("#barres-nsd"), pj = (donnees.nsd && donnees.nsd.par_jour) || [];
@@ -121,19 +157,18 @@
     t.classList.add("actif"); points[n].classList.add("actif");
     document.body.className = t.getAttribute("data-classe") || "";
     afficher();
+    // pas de défilement automatique (Nelson, 20/12) : la première page reste ; ailleurs, retour à la première page
+    // une minute après le dernier glissement.
     clearTimeout(minuteur);
-    minuteur = setTimeout(function () { montrer((courant + 1) % tableaux.length); }, Number(t.getAttribute("data-duree")) * 1000);
+    if (n !== 0) minuteur = setTimeout(function () { montrer(0); }, 60000);
   }
   var minuteur = null;
   window.__ecran = { montrer: montrer };   // contrôle des captures
 
   // glisser du doigt (écran tactile du Medion) ou flèches du clavier : page suivante / précédente.
-  // Après un changement à la main, la page reste 60 s avant que la rotation reprenne.
   function aLaMain(sens) {
     if ($("#code").classList.contains("ouvert")) return;
     montrer((courant + sens + tableaux.length) % tableaux.length);
-    clearTimeout(minuteur);
-    minuteur = setTimeout(function () { montrer((courant + 1) % tableaux.length); }, 60000);
   }
   var x0 = null, y0 = null;
   document.addEventListener("pointerdown", function (e) { x0 = e.clientX; y0 = e.clientY; });
@@ -218,10 +253,10 @@
 
   // ------------------------------------------------------------ exemple (?demo) : vrais chiffres relevés le 20/12/2026 (gains inconnus : ·)
   var EXEMPLE = { date: new Date().toISOString(),
-    nsd: { abonnes: 4183, gagnes_7j: null, vues_7j: 652, objectif: { cible: 10000, echeance: "2027-01-31" },
+    nsd: { abonnes: 4183, total: 4233, reseaux: { instagram: 4183, facebook: 13, tiktok: 37 }, gagnes_7j: null, vues_7j: 652, objectif: { cible: 10000, echeance: "2027-01-31" },
            meilleur_reel: { legende: "Comment la lumière transporte-t-elle vos informations dans d…", miniature: null, vues: 89, partages: 0, publie_le: "2026-12-20T07:00:32Z" },
            par_jour: [{ vues: 25 }, { vues: 11 }, { vues: 14 }, { vues: 8 }, { vues: 254 }, { vues: 152 }, { vues: 241 }] },
-    anora: { abonnes: 17065, gagnes_7j: null, objectif: { cible: 25000, echeance: "2027-01-31" } },
+    anora: { abonnes: 16983, total: 18161, telegram: 3, reseaux: { instagram: 16983, tiktok: 1175, x: 3 }, gagnes_7j: null, objectif: { cible: 25000, echeance: "2027-01-31" } },
     business: { facture_mois: 0, ca_ht_mois: 0, objectif_ca: 15000, encaisse_mois: 0, clients_actifs: 1, devis_attente: 1, demandes_site_7j: 1 } };
 
   // ------------------------------------------------------------ compte à rebours (choisi par Nelson le 20/12) :
@@ -276,10 +311,11 @@
     vu.demande = d ? d.id : null; vu.paiement = p ? p.id : null; vu.devis = ev.devis_signes; retenir();
   }
   function surveillerPaliers() {
-    [["nsd", "@nsdevelopment.lu", "#FFB18A"], ["anora", "@anora.lu", "#CDB8FF"]].forEach(function (k) {
-      var c = donnees[k[0]]; if (!c || c.abonnes == null) return;
-      var palier = Math.floor(c.abonnes / 100) * 100, cle = "palier_" + k[0];
-      if (vu[cle] !== undefined && palier > vu[cle]) alerter("Instagram " + k[1], nb.format(palier) + " abonnés !", "nouveau palier franchi", k[2]);
+    if (DEMO) return;
+    [["nsd", "NS Development", "#FFB18A"], ["anora", "ANORA", "#CDB8FF"]].forEach(function (k) {
+      var c = donnees[k[0]], tot = c ? (c.total != null ? c.total : c.abonnes) : null; if (tot == null) return;
+      var palier = Math.floor(tot / 100) * 100, cle = "paliertotal_" + k[0];   // total tous réseaux depuis le 20/12 (nouvelle clé : pas de fausse fête au passage)
+      if (vu[cle] !== undefined && palier > vu[cle]) alerter(k[1] + " · tous réseaux", nb.format(palier) + " abonnés !", "nouveau palier franchi", k[2]);
       if (vu[cle] === undefined || palier > vu[cle]) { vu[cle] = palier; retenir(); }
     });
   }

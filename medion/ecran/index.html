@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Écran NSD</title>
 <link rel="icon" href="icone.png">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <canvas id="peinture"></canvas>
@@ -17,21 +17,24 @@
   </section>
 
   <section class="tableau nsd-t" data-duree="16">
-    <div class="etiquette"><b></b>Instagram · @nsdevelopment.lu</div>
-    <div class="chiffre"><span data-v="nsd.abonnes">·</span><small>abonnés, en direct</small></div>
+    <div class="etiquette"><b></b>NS Development · tous réseaux</div>
+    <div class="chiffre"><span data-v="nsd.total">·</span><small>abonnés, en direct</small></div>
+    <div class="reseaux" data-reseaux="nsd"></div>
     <div class="cotes">
-      <div class="cote"><span>Gagnés cette semaine</span><b data-v="nsd.gagnes_7j" data-signe>·</b></div>
+      <div class="cote"><span>Gagnés cette semaine</span><b data-v="nsd.gagnes_total" data-signe>·</b><small data-depuis="nsd"></small></div>
       <div class="cote"><span>Vues sur 7 jours</span><b data-v="nsd.vues_7j">·</b><div class="barres" id="barres-nsd"></div></div>
     </div>
     <div class="jauge" data-jauge="nsd"><div class="piste"><div class="rempli"></div></div><p><span></span><span></span></p></div>
   </section>
 
   <section class="tableau anora-t" data-duree="16">
-    <div class="etiquette"><b></b>Instagram · @anora.lu</div>
+    <div class="etiquette"><b></b>ANORA · tous réseaux</div>
     <div class="marque-anora">ANORA</div>
-    <div class="chiffre"><span data-v="anora.abonnes">·</span><small>abonnés, en direct</small></div>
+    <div class="chiffre"><span data-v="anora.total">·</span><small>abonnés, en direct</small></div>
+    <div class="reseaux" data-reseaux="anora"></div>
     <div class="cotes">
-      <div class="cote"><span>Gagnés cette semaine</span><b data-v="anora.gagnes_7j" data-signe>·</b></div>
+      <div class="cote"><span>Gagnés cette semaine</span><b data-v="anora.gagnes_total" data-signe>·</b><small data-depuis="anora"></small></div>
+      <div class="cote telegram"><span>Canal Telegram · @anoralu</span><b data-v="anora.telegram">·</b><small id="tg-nouveaux"></small></div>
     </div>
     <div class="jauge" data-jauge="anora"><div class="piste"><div class="rempli"></div></div><p><span></span><span></span></p></div>
   </section>
@@ -80,6 +83,6 @@
 <div id="code"><form><p>Code de l'écran</p><input autocomplete="off" spellcheck="false"><button>OK</button>
   <small>Une seule fois. Tom te l'a donné.</small></form></div>
 <script src="peinture.js"></script>
-<script src="main.js?v=11"></script>
+<script src="main.js?v=13"></script>
 </body>
 </html>
