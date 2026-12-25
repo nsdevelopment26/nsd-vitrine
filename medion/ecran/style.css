@@ -153,3 +153,21 @@ canvas { position: absolute; left: 0; top: 0; transition: opacity 1.2s ease; }
 .cote small { display: block; font: italic 400 26px/1.1 "Instrument", serif; margin-top: 4px; opacity: .75; }
 .cote.telegram { background: var(--lilas); }
 .tableau.actif .reseaux { animation: monter .8s cubic-bezier(.25,1,.5,1) .22s both; }
+
+/* ---- purificateur d'air (Govee), à droite de la première page ; cachée tant que la fonction « air-nsd » ne répond pas */
+#air { display: none; position: absolute; right: 160px; top: 420px; width: 430px; padding: 24px 28px 22px; border: 4px solid var(--encre);
+  border-radius: 30px; background: var(--menthe); box-shadow: 9px 10px 0 var(--encre); transition: background-color .4s; }
+#air.visible { display: block; }
+#air.eteint { background: #fff; }
+.tableau.actif #air { pointer-events: auto; animation: monter .8s cubic-bezier(.25,1,.5,1) .26s both; }
+#air .titre { font: 700 22px/1 "Bricolage"; letter-spacing: .06em; text-transform: uppercase; }
+#air .indice { display: flex; align-items: center; gap: 18px; margin: 12px 0 18px; }
+#air .indice b { font: 800 96px/1 "Bricolage"; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+#air .indice small { font: italic 400 30px/1.05 "Instrument", serif; }
+#air button { font: 700 24px/1 "Bricolage"; color: var(--encre); height: 64px; padding: 0 10px; border: 4px solid var(--encre); border-radius: 18px; background: #fff; }
+#air button:active { transform: translateY(2px); }
+#air button:disabled { opacity: .45; }
+#air .marche { width: 100%; font-weight: 800; background: var(--encre); color: var(--creme); }
+#air .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+#air .modes .choisi { background: var(--jaune); opacity: 1; }
+#air .note { min-height: 22px; margin: 16px 0 0; font: 700 20px/1.1 "Bricolage"; }
