@@ -52,10 +52,14 @@ async function govee(chemin: string, payload?: unknown) {
     body: payload ? JSON.stringify({ requestId: crypto.randomUUID(), payload }) : undefined,
     signal: AbortSignal.timeout(10000),
   });
+  if (!r.ok) console.error("govee", chemin, r.status, (await r.clone().text().catch(() => "")).slice(0, 300));   // jamais la clé
   if (r.status === 401 || r.status === 403) throw new Erreur(502, "clé Govee refusée");
   if (r.status === 429) throw new Erreur(429, "trop de demandes à Govee");
   const d = await r.json().catch(() => null);
-  if (!r.ok || !d || (d.code && d.code !== 200)) throw new Erreur(502, "Govee ne répond pas");
+  if (!r.ok || !d || (d.code && d.code !== 200)) {
+    console.error("govee", chemin, r.status, d?.code, d?.message ?? d?.msg);
+    throw new Erreur(502, "Govee ne répond pas");
+  }
   // Govee peut accepter la requête et refuser l'ordre : c'est alors écrit dans capability.state
   if (d.capability?.state?.status === "failure") throw new Erreur(409, "ordre refusé par le purificateur");
   return d;
@@ -146,6 +150,7 @@ Deno.serve(async (req: Request) => {
     }
     throw new Erreur(400, "demande inconnue");
   } catch (e) {
+    if (e instanceof Erreur && e.code !== 401) console.error("air-nsd", e.code, e.message);
     if (e instanceof Erreur) return repondre({ erreur: e.message }, e.code);
     console.error("air-nsd", e);
     return repondre({ erreur: "service injoignable" }, 502);
