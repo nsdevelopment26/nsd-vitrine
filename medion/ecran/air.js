@@ -9,6 +9,16 @@
   var EXEMPLE = { en_ligne: true, allume: true, air: 6, filtre: 87, mode: "3:0",
     modes: [{ id: "1:1", nom: "Doux" }, { id: "1:2", nom: "Moyen" }, { id: "1:3", nom: "Fort" }, { id: "3:0", nom: "Auto" }, { id: "5:0", nom: "Nuit" }] };
   var carte = document.querySelector("#air"), marche = carte.querySelector(".marche"), boutons = carte.querySelector(".modes"), note = carte.querySelector(".note");
+  // Mots et couleurs du manuel du H7124 (vert, bleu, jaune, rouge). ECHELLE dit comment lire l'indice que Govee envoie :
+  // "mesure" = particules, classées avec BORNES (confirmé le 26/12 : 3 = voyant vert ; seuils du capteur Govee H5106, à corriger si l'appli dit autre chose) ; "niveau" = 1 à 4, déjà classé par Govee.
+  var ECHELLE = "mesure", BORNES = [35, 75, 115];
+  var AVIS = [["Excellent", "vert"], ["Bon", "bleu"], ["Moyen", "jaune"], ["Mauvais", "rouge"]];
+  function avis(v) {
+    if (v == null || v < 0) return null;
+    if (ECHELLE === "niveau") return AVIS[v - 1] || null;
+    for (var i = 0; i < BORNES.length; i++) if (v <= BORNES[i]) return AVIS[i];
+    return AVIS[3];
+  }
   var etat = null, envoi = false, tour = 0, relecture = null;
 
   function demander(corps) {
@@ -24,6 +34,8 @@
     carte.classList.add("visible");
     carte.classList.toggle("eteint", !etat.allume || !joignable);
     carte.querySelector(".indice b").textContent = etat.air == null || !joignable ? "·" : etat.air;
+    var a = joignable && etat.allume ? avis(etat.air) : null, mot = carte.querySelector(".avis");
+    mot.textContent = a ? a[0] : ""; mot.className = "avis" + (a ? " " + a[1] : "");
     carte.querySelector(".indice small").textContent = !joignable ? "purificateur hors ligne" : etat.air == null ? "indice non communiqué" : "plus bas = air plus pur";
     marche.textContent = etat.allume ? "Éteindre" : "Allumer";
     marche.disabled = envoi || !joignable;

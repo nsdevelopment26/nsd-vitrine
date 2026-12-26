@@ -163,7 +163,10 @@ canvas { position: absolute; left: 0; top: 0; transition: opacity 1.2s ease; }
 #air .titre { font: 700 22px/1 "Bricolage"; letter-spacing: .06em; text-transform: uppercase; }
 #air .indice { display: flex; align-items: center; gap: 18px; margin: 12px 0 18px; }
 #air .indice b { font: 800 96px/1 "Bricolage"; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
-#air .indice small { font: italic 400 30px/1.05 "Instrument", serif; }
+#air .avis { display: inline-block; margin-bottom: 8px; padding: 7px 14px 9px; border: 4px solid var(--encre); border-radius: 16px; font: 800 34px/1 "Bricolage"; }
+#air .avis:empty { display: none; }
+#air .avis.vert { background: #35c46a; } #air .avis.bleu { background: #7fb2ff; } #air .avis.jaune { background: #ffd23c; } #air .avis.rouge { background: #e5402f; color: #fff; }
+#air .indice small { display: block; font: italic 400 30px/1.05 "Instrument", serif; }
 #air button { font: 700 24px/1 "Bricolage"; color: var(--encre); height: 64px; padding: 0 10px; border: 4px solid var(--encre); border-radius: 18px; background: #fff; }
 #air button:active { transform: translateY(2px); }
 #air button:disabled { opacity: .45; }
