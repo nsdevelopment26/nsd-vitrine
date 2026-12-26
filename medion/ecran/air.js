@@ -10,7 +10,7 @@
     modes: [{ id: "1:1", nom: "Doux" }, { id: "1:2", nom: "Moyen" }, { id: "1:3", nom: "Fort" }, { id: "3:0", nom: "Auto" }, { id: "5:0", nom: "Nuit" }] };
   var carte = document.querySelector("#air"), marche = carte.querySelector(".marche"), boutons = carte.querySelector(".modes"), note = carte.querySelector(".note");
   // Mots et couleurs du manuel du H7124 (vert, bleu, jaune, rouge). ECHELLE dit comment lire l'indice que Govee envoie :
-  // "mesure" = particules, classées avec BORNES (confirmé le 26/12 : 3 = voyant vert ; seuils du capteur Govee H5106, à corriger si l'appli dit autre chose) ; "niveau" = 1 à 4, déjà classé par Govee.
+  // "mesure" = particules, classées avec BORNES (probable, pas prouvé : le 26/12, voyant vert à l'indice 1, relevés entre 1 et 3 ; un indice au-dessus de 4 le prouverait ; seuils du capteur Govee H5106, à corriger si l'appli dit autre chose) ; "niveau" = 1 à 4, déjà classé par Govee.
   var ECHELLE = "mesure", BORNES = [35, 75, 115];
   var AVIS = [["Excellent", "vert"], ["Bon", "bleu"], ["Moyen", "jaune"], ["Mauvais", "rouge"]];
   function avis(v) {
