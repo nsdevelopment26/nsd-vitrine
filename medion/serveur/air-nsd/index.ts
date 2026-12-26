@@ -75,6 +75,7 @@ async function trouverAppareil() {
   const voulu = Deno.env.get("GOVEE_APPAREIL");
   const a = voulu ? liste.find((x) => x.device === voulu) : liste[0];
   if (!a) throw new Erreur(404, "aucun purificateur sur ce compte Govee");
+  console.info("appareil", a.sku, JSON.stringify((a.capabilities || []).filter((c: Objet) => /property/.test(c.type || ""))));
   appareil = a; appareilJusqua = Date.now() + 3600000;
   return a;
 }
@@ -112,6 +113,7 @@ async function etat() {
   const a = await trouverAppareil();
   const d = await govee("/device/state", { sku: a.sku, device: a.device });
   const lire = (i: string) => (d.payload?.capabilities || []).find((c: Objet) => c.instance === i)?.state?.value;
+  console.info("indice", a.sku, JSON.stringify(lire("airQuality")), "marche", JSON.stringify(lire("powerSwitch")));   // suivi de l'échelle Govee
   const w = lire("workMode"), modes = modesDe(a), enLigne = lire("online");
   const memes = modes.filter((m) => m.workMode === w?.workMode);
   const actif = memes.length > 1 ? memes.find((m) => m.modeValue === w?.modeValue) : memes[0];
